@@ -1,0 +1,2 @@
+import SectionTitle from "@/components/SectionTitle";
+export default function Tournaments() { return <div className="page-wrap"><SectionTitle eyebrow="COMPETITION" title="Турниры." text="Турнирная история и выступления Vanguard Esports."/><div className="feature-panel"><span className="eyebrow">CHAMPIONS · DECEMBER 2026</span><h2>EGX League<br/><em>Academy</em></h2><p>Vanguard Academy — победитель турнира. Финал против DropDead завершился со счётом 3:0.</p></div><p className="muted-note">Новые турниры и результаты будут добавляться по мере подтверждения.</p></div>; }
