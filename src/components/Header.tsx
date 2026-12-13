@@ -3,29 +3,109 @@
 import Link from "next/link";
 import { useState } from "react";
 
-const nav = [
-  ["Главная", "/"],
-  ["Составы", "/rosters/"],
-  ["Новости", "/news/"],
-  ["Матчи", "/matches/"],
-  ["Статистика", "/statistics/"],
-  ["Турниры", "/tournaments/"],
-  ["О нас", "/about/"],
-  ["Контакты", "/contacts/"]
+const sections = [
+  {
+    number: "01",
+    title: "Главная",
+    href: "/home/",
+  },
+  {
+    number: "02",
+    title: "Организация",
+    href: "/about/",
+  },
+  {
+    number: "03",
+    title: "Составы",
+    href: "/rosters/",
+  },
+  {
+    number: "04",
+    title: "Соревнования",
+    href: "/matches/",
+    children: [
+      { title: "Матчи", href: "/matches/" },
+      { title: "Турниры и лиги", href: "/tournaments/" },
+    ],
+  },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+
   return (
-    <header className="header">
-      <Link href="/" className="brand" onClick={() => setOpen(false)}>
-        <span className="brand-mark">V<span>T</span></span>
-        <span className="brand-name">VANGUARD<small>ESPORTS</small></span>
-      </Link>
-      <nav className={open ? "nav nav-open" : "nav"}>
-        {nav.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-      </nav>
-      <button className="menu-button" aria-label="Открыть меню" onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
-    </header>
+    <>
+      <header className="v-header">
+        <Link
+          href="/home/"
+          className="v-header-logo"
+          aria-label="Vanguard Esports — главная"
+          onClick={() => setOpen(false)}
+        >
+          <img src="/vt.png" alt="Vanguard VT" />
+        </Link>
+
+        <div className="v-header-caption">
+          VANGUARD ESPORTS
+        </div>
+
+        <button
+          className={`v-menu-button ${open ? "active" : ""}`}
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Закрыть меню" : "Открыть меню"}
+          aria-expanded={open}
+        >
+          <span />
+          <span />
+        </button>
+      </header>
+
+      <div
+        className={`v-menu-backdrop ${open ? "visible" : ""}`}
+        onClick={() => setOpen(false)}
+      />
+
+      <aside className={`v-menu-panel ${open ? "open" : ""}`}>
+        <div className="v-menu-top">
+          <span>VANGUARD ESPORTS</span>
+          <span>MENU / 2026</span>
+        </div>
+
+        <nav className="v-menu-links">
+          {sections.map((section) => (
+            <div className="v-menu-section" key={section.number}>
+              <Link
+                href={section.href}
+                onClick={() => setOpen(false)}
+                className="v-menu-link"
+              >
+                <span className="v-menu-number">{section.number}</span>
+                <span>{section.title}</span>
+                <span className="v-menu-arrow">↗</span>
+              </Link>
+
+              {section.children && (
+                <div className="v-menu-children">
+                  {section.children.map((child) => (
+                    <Link
+                      href={child.href}
+                      key={child.href}
+                      onClick={() => setOpen(false)}
+                    >
+                      {child.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </nav>
+
+        <div className="v-menu-bottom">
+          <span>MORE THAN A TEAM.</span>
+          <span>INDEPENDENT ESPORTS ORGANIZATION</span>
+        </div>
+      </aside>
+    </>
   );
 }
