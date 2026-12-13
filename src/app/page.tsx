@@ -1,289 +1,228 @@
-
-import Image from "next/image";
 import Link from "next/link";
-import { achievements, news } from "@/data/site";
-import ChickenGame from "@/components/ChickenGame";
 
-const rosters = [
+const history = [
   {
     number: "01",
-    name: "VANGUARD",
-    division: "MAIN",
-    description: "Основной соревновательный состав организации.",
-    href: "/rosters/",
+    date: "22 JULY 2026",
+    title: "Начало нового пути.",
+    text: "После завершения предыдущего командного этапа мы решили не останавливаться. Так началась история самостоятельной организации Vanguard.",
   },
   {
     number: "02",
-    name: "VANGUARD",
-    division: "ACADEMY",
-    description: "Развитие молодых игроков и соревновательного опыта.",
-    href: "/rosters/",
+    date: "30 JULY 2026",
+    title: "Возвращение.",
+    text: "Появился первый шаг к возрождению проекта. Мы начали собирать людей, готовых двигаться к общей цели и строить нечто большее, чем просто команду.",
   },
   {
     number: "03",
-    name: "VANGUARD",
-    division: "JUNIOR",
-    description: "Молодёжное направление Vanguard Esports.",
+    date: "02 AUGUST 2026",
+    title: "Формирование Vanguard.",
+    text: "Началась организационная работа: появились первые документы, правила и два состава. Vanguard начал превращаться в полноценную киберспортивную организацию.",
+  },
+  {
+    number: "04",
+    date: "A NEW STRUCTURE",
+    title: "Больше, чем один состав.",
+    text: "Организация развивалась. Постепенно сформировалась система из четырёх направлений: Main, Academy, Junior и United.",
+  },
+  {
+    number: "05",
+    date: "04 DECEMBER 2026",
+    title: "Первый большой результат.",
+    text: "Vanguard Academy стала чемпионом EGX, одержав победу в финале со счётом 3:0. Это один из важных этапов нашего пути.",
+  },
+];
+
+const destinations = [
+  {
+    number: "01",
+    title: "Главная",
+    description: "Последние события, результаты и новости организации.",
+    href: "/home/",
+  },
+  {
+    number: "02",
+    title: "Организация",
+    description: "Информация о Vanguard, принципах и истории.",
+    href: "/about/",
+  },
+  {
+    number: "03",
+    title: "Составы",
+    description: "Main, Academy, Junior и United.",
     href: "/rosters/",
   },
   {
     number: "04",
-    name: "VANGUARD",
-    division: "UNITED",
-    description: "Отдельное соревновательное подразделение.",
-    href: "/rosters/",
+    title: "Соревнования",
+    description: "Матчи, турниры, лиги и результаты выступлений.",
+    href: "/matches/",
   },
 ];
 
-export default function Home() {
+export default function IntroPage() {
   return (
-    <>
-      <section className="hero">
-        <div className="hero-grid" />
+    <main className="intro-page">
+      <section className="intro-opening">
+        <div className="intro-opening-glow" />
 
-        <div className="hero-media">
-          <Image
-            src="/hawk.png"
-            alt="Vanguard Esports Hawk"
-            width={900}
-            height={900}
-            priority
-          />
-        </div>
-
-        <Image
-          className="hero-logo"
-          src="/vt.png"
-          alt="Vanguard VT"
-          width={300}
-          height={300}
-          priority
-        />
-
-        <div className="hero-content">
-          <span className="eyebrow">
+        <div className="intro-opening-content">
+          <span className="intro-overline">
             INDEPENDENT ESPORTS ORGANIZATION
           </span>
 
+          <img
+            className="intro-hawk"
+            src="/hawk.png"
+            alt="Vanguard Esports Hawk"
+          />
+
           <h1>
-            MORE THAN
-            <br />
-            <span>A TEAM.</span>
+            VANGUARD
+            <span>ESPORTS</span>
           </h1>
 
-          <p>
-            Мы не просто создаём составы.
-            <br />
-            Мы строим организацию, объединённую
-            <br />
-            общей целью и стремлением к развитию.
+          <p className="intro-opening-motto">
+            MORE THAN A TEAM.
           </p>
 
-          <div className="hero-actions">
-            <Link className="button button-light" href="/rosters/">
-              Наши составы <span>↗</span>
-            </Link>
-
-            <Link className="button button-outline" href="/about/">
-              Об организации
-            </Link>
-          </div>
+          <a href="#history" className="intro-scroll">
+            <span>SCROLL TO DISCOVER</span>
+            <span className="intro-scroll-line" />
+            <span>↓</span>
+          </a>
         </div>
 
-        <div className="hero-index">V / 001</div>
-        <div className="hero-vertical">
-          VANGUARD ESPORTS · MORE THAN A TEAM
+        <div className="intro-corner-logo">
+          <img src="/vt.png" alt="Vanguard VT" />
         </div>
 
-        <div className="hero-bottom">
-          <span>SCROLL TO EXPLORE</span>
-          <div className="scroll-line" />
-          <span>EST. 2026</span>
+        <span className="intro-side-label">
+          EST. 2026 — VANGUARD ESPORTS
+        </span>
+      </section>
+
+      <section className="intro-manifesto" id="history">
+        <div className="intro-section-heading">
+          <span className="intro-overline">OUR STORY / 2026</span>
+          <h2>
+            КАЖДЫЙ ПУТЬ
+            <br />
+            <span>С ЧЕГО-ТО НАЧИНАЕТСЯ.</span>
+          </h2>
+        </div>
+
+        <div className="intro-manifesto-text">
+          <p>
+            Vanguard Esports — независимая киберспортивная организация,
+            созданная вокруг общей цели, командной работы и стремления
+            к развитию.
+          </p>
+
+          <p>
+            Для нас это не просто набор игроков под одним названием.
+            Это люди, ответственность, дисциплина и желание становиться
+            сильнее вместе.
+          </p>
         </div>
       </section>
 
-      <section className="section matches-section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">COMPETITIVE HISTORY</span>
-            <h2>
-              Последние <em>матчи.</em>
-            </h2>
-            <p className="section-description">
-              Результаты выступлений Vanguard Esports.
-            </p>
-          </div>
-
-          <Link href="/matches/" className="text-link">
-            Все матчи ↗
-          </Link>
+      <section className="intro-timeline">
+        <div className="intro-timeline-heading">
+          <span className="intro-overline">THE BEGINNING</span>
+          <h2>НАШ ПУТЬ.</h2>
+          <p>История Vanguard складывается из решений, людей и результатов.</p>
         </div>
 
-        <div className="match-strip">
-          <div className="match-feature match-placeholder">
-            <span className="eyebrow">MATCH CENTER</span>
-            <h3>История матчей Vanguard</h3>
-            <p>
-              Подробные результаты, соперники и статистика
-              доступны в разделе матчей.
-            </p>
-            <Link href="/matches/" className="text-link">
-              Открыть матчи ↗
-            </Link>
-          </div>
-
-          <div className="match-feature match-placeholder">
-            <span className="eyebrow">TEAM PERFORMANCE</span>
-            <h3>Статистика выступлений</h3>
-            <p>
-              Индивидуальные показатели игроков и командная
-              аналитика.
-            </p>
-            <Link href="/statistics/" className="text-link">
-              Смотреть статистику ↗
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section roster-section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">OUR DIVISIONS</span>
-            <h2>
-              Четыре состава.
-              <br />
-              <em>Одна организация.</em>
-            </h2>
-          </div>
-
-          <Link href="/rosters/" className="text-link">
-            Все составы ↗
-          </Link>
-        </div>
-
-        <div className="roster-showcase">
-          {rosters.map((roster) => (
-            <Link
-              href={roster.href}
-              className="roster-tile"
-              key={roster.number}
-            >
-              <div className="roster-head">
-                <span className="eyebrow">VANGUARD ESPORTS</span>
-                <span className="roster-number">{roster.number}</span>
+        <div className="intro-timeline-list">
+          {history.map((item) => (
+            <article className="intro-history-item" key={item.number}>
+              <div className="intro-history-index">
+                {item.number}
               </div>
 
-              <div>
-                <h3>{roster.name}</h3>
-                <h3 className="roster-division">
-                  {roster.division}
-                </h3>
-                <p>{roster.description}</p>
+              <div className="intro-history-content">
+                <span className="intro-history-date">{item.date}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </div>
 
-              <span className="roster-open">
-                Открыть состав <span>↗</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section section-muted">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">LATEST UPDATES</span>
-            <h2>
-              Новости <em>организации.</em>
-            </h2>
-          </div>
-
-          <Link href="/news/" className="text-link">
-            Все новости ↗
-          </Link>
-        </div>
-
-        <div className="news-grid">
-          {news.slice(0, 3).map((item) => (
-            <article className="news-card" key={item.title}>
-              <span className="eyebrow">
-                {item.tag} / {item.date}
-              </span>
-
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-
-              <Link href="/news/" className="text-link">
-                Подробнее ↗
-              </Link>
+              <span className="intro-history-mark">V</span>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section organization-section">
-        <div className="organization-feature">
-          <div className="organization-copy">
-            <span className="eyebrow">MORE THAN A TEAM</span>
+      <section className="intro-values">
+        <span className="intro-overline">MORE THAN A TEAM</span>
 
-            <h2>
-              Больше,
-              <br />
-              чем <em>команда.</em>
-            </h2>
+        <h2>
+          НЕ ПРОСТО
+          <br />
+          СОСТАВЫ.
+          <br />
+          <span>ЕДИНАЯ ЦЕЛЬ.</span>
+        </h2>
 
-            <p>
-              Vanguard Esports — организация, ориентированная
-              на развитие игроков, командную дисциплину
-              и достижение спортивных результатов.
-            </p>
+        <p>
+          Мы продолжаем строить Vanguard — организацию, в которой
+          каждый этап имеет значение, а каждый результат становится
+          частью общей истории.
+        </p>
 
-            <Link href="/about/" className="button button-outline">
-              Узнать о Vanguard <span>↗</span>
-            </Link>
-          </div>
+        <div className="intro-values-signature">
+          <img src="/vt.png" alt="VT" />
+          <span>VANGUARD ESPORTS</span>
+        </div>
+      </section>
 
-          <div className="organization-visual">
-            <Image
-              src="/hawk.png"
-              alt="Vanguard Hawk"
-              width={600}
-              height={600}
-            />
+      <section className="intro-social">
+        <span className="intro-overline">STAY CONNECTED</span>
+        <h2>ОСТАВАЙТЕСЬ<br />С НАМИ.</h2>
+        <p>
+          Следите за развитием Vanguard, новостями составов
+          и нашими выступлениями.
+        </p>
 
-            <span className="organization-stamp">
-              VANGUARD / ESPORTS
-            </span>
-          </div>
+        <Link href="/contacts/" className="intro-social-link">
+          СВЯЗАТЬСЯ С VANGUARD <span>↗</span>
+        </Link>
+      </section>
+
+      <section className="intro-destinations">
+        <div className="intro-destinations-heading">
+          <span className="intro-overline">WELCOME TO VANGUARD</span>
+          <h2>
+            ТЕПЕРЬ
+            <br />
+            <span>ТВОЙ ВЫБОР.</span>
+          </h2>
+          <p>
+            Познакомьтесь с организацией поближе.
+            Выберите раздел, который хотите открыть.
+          </p>
         </div>
 
-        <div className="achievement-grid">
-          {achievements.map((achievement) => (
-            <div className="achievement" key={achievement.label}>
-              <b>{achievement.value}</b>
-              <strong>{achievement.label}</strong>
-              <span>{achievement.detail}</span>
-            </div>
+        <div className="intro-destination-grid">
+          {destinations.map((destination) => (
+            <Link
+              href={destination.href}
+              className="intro-destination"
+              key={destination.number}
+            >
+              <span>{destination.number}</span>
+              <h3>{destination.title}</h3>
+              <p>{destination.description}</p>
+              <b>ОТКРЫТЬ РАЗДЕЛ ↗</b>
+            </Link>
           ))}
         </div>
-      </section>
 
-      <section className="section challenge-section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">TAKE A BREAK</span>
-            <h2>
-              Vanguard <em>challenge.</em>
-            </h2>
-            <p className="section-description">
-              Небольшой перерыв между соревнованиями.
-            </p>
-          </div>
+        <div className="intro-final-mark">
+          <img src="/vt.png" alt="Vanguard VT" />
+          <span>MORE THAN A TEAM.</span>
         </div>
-
-        <ChickenGame />
       </section>
-    </>
+    </main>
   );
 }
