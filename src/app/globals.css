@@ -381,9 +381,11 @@ main {
   margin: 10px 0 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
   color: #f2f4f7;
-  font: 900 clamp(76px,13vw,160px)/.76 var(--display);
+  font: 900 clamp(76px,13vw,160px)/.88 var(--display);
   letter-spacing: -2px;
+  white-space: nowrap;
 }
 
 .intro-opening h1 span {
@@ -401,6 +403,7 @@ main {
   color: #c1c8d1;
   font: 600 11px var(--body);
   letter-spacing: 5px;
+  text-align: center;
 }
 
 .intro-scroll {
@@ -475,8 +478,11 @@ main {
 
 .intro-section-heading h2 {
   margin: 30px 0 0;
-  font: 900 clamp(55px,8vw,105px)/.85 var(--display);
-  letter-spacing: -1px;
+  font: 900 clamp(55px,8vw,105px)/1.05 var(--display);
+  letter-spacing: -.5px;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 
 .intro-section-heading h2 span {
@@ -491,7 +497,9 @@ main {
   margin: 0 0 25px;
   color: #adb5c0;
   font-size: 13px;
-  line-height: 2.2;
+  line-height: 1.9;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .intro-manifesto-text p:first-child {
@@ -514,8 +522,11 @@ main {
 
 .intro-timeline-heading h2 {
   margin: 20px 0 10px;
-  font: 900 clamp(65px,10vw,125px)/.8 var(--display);
-  letter-spacing: -1px;
+  font: 900 clamp(65px,10vw,125px)/1.05 var(--display);
+  letter-spacing: -.5px;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 
 .intro-timeline-heading p {
@@ -590,7 +601,10 @@ main {
 .intro-history-content h3 {
   margin: 13px 0;
   color: #f0f2f5;
-  font: 800 clamp(30px,4vw,47px)/.95 var(--display);
+  font: 800 clamp(30px,4vw,47px)/1.08 var(--display);
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 
 .intro-history-content p {
@@ -598,7 +612,9 @@ main {
   margin: 0;
   color: #a0a8b3;
   font-size: 11px;
-  line-height: 2;
+  line-height: 1.9;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .intro-history-mark {
@@ -645,8 +661,11 @@ main {
   position: relative;
   z-index: 1;
   margin: 35px 0 25px;
-  font: 900 clamp(80px,13vw,165px)/.75 var(--display);
-  letter-spacing: -2px;
+  font: 900 clamp(65px,11vw,145px)/1.05 var(--display);
+  letter-spacing: -.5px;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 
 .intro-values h2 span {
@@ -659,7 +678,9 @@ main {
   max-width: 510px;
   color: #aeb6c1;
   font-size: 12px;
-  line-height: 2.1;
+  line-height: 1.9;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .intro-values-signature {
@@ -693,14 +714,20 @@ main {
 
 .intro-social h2 {
   margin: 25px 0;
-  font: 900 clamp(65px,10vw,120px)/.82 var(--display);
+  font: 900 clamp(55px,9vw,110px)/1.05 var(--display);
+  letter-spacing: -.5px;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 
 .intro-social p {
   max-width: 450px;
   color: #a7afba;
   font-size: 12px;
-  line-height: 2;
+  line-height: 1.9;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .intro-social-link {
@@ -745,7 +772,11 @@ main {
 
 .intro-destinations-heading h2 {
   margin: 25px 0;
-  font: 900 clamp(75px,12vw,145px)/.76 var(--display);
+  font: 900 clamp(65px,10vw,125px)/1.05 var(--display);
+  letter-spacing: -.5px;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 
 .intro-destinations-heading h2 span {
@@ -756,7 +787,7 @@ main {
   max-width: 460px;
   color: #a6aeb9;
   font-size: 12px;
-  line-height: 2;
+  line-height: 1.9;
 }
 
 .intro-destination-grid {
@@ -807,7 +838,10 @@ main {
 
 .intro-destination h3 {
   margin: 24px 0 10px;
-  font: 800 42px var(--display);
+  font: 800 42px/1.08 var(--display);
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 
 .intro-destination p {
@@ -859,13 +893,15 @@ main {
 }
 
 h1, h2, h3, p {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .section h2,
 .section-title h1 {
   margin: 15px 0;
-  font: 800 clamp(42px,6vw,78px)/.93 var(--display);
+  font: 800 clamp(42px,6vw,78px)/1.02 var(--display);
   letter-spacing: -.5px;
   text-transform: uppercase;
 }
@@ -992,8 +1028,8 @@ h1, h2, h3, p {
 
 .hero h1 {
   margin: 30px 0 27px;
-  font: 900 clamp(88px,13vw,176px)/.76 var(--display);
-  letter-spacing: -3px;
+  font: 900 clamp(88px,13vw,176px)/.88 var(--display);
+  letter-spacing: -2px;
   text-transform: uppercase;
 }
 
@@ -1229,7 +1265,7 @@ h1, h2, h3, p {
   position: relative;
   z-index: 1;
   margin: 0;
-  font: 900 clamp(42px,5vw,68px)/.86 var(--display);
+  font: 900 clamp(42px,5vw,68px)/.95 var(--display);
   letter-spacing: -.5px;
 }
 
@@ -1273,7 +1309,7 @@ h1, h2, h3, p {
 }
 
 .organization-copy h2 {
-  font: 900 clamp(60px,8vw,105px)/.8 var(--display);
+  font: 900 clamp(60px,8vw,105px)/.95 var(--display);
   text-transform: uppercase;
 }
 
@@ -1378,7 +1414,7 @@ h1, h2, h3, p {
 
 .news-card h3 {
   margin: 28px 0 12px;
-  font: 700 29px/1.05 var(--display);
+  font: 700 29px/1.1 var(--display);
 }
 
 .news-card p {
@@ -1435,7 +1471,7 @@ h1, h2, h3, p {
 
 .roster-card h2 {
   margin: 20px 0 0;
-  font: 900 48px var(--display);
+  font: 900 48px/1.05 var(--display);
 }
 
 .roster-card > p {
@@ -1538,7 +1574,7 @@ h1, h2, h3, p {
 
 .match-row h3 {
   margin: 8px 0;
-  font: 700 26px var(--display);
+  font: 700 26px/1.1 var(--display);
 }
 
 .match-row p,
@@ -1591,7 +1627,7 @@ h1, h2, h3, p {
 
 .feature-panel h2 {
   margin: 25px 0;
-  font: 900 65px/.9 var(--display);
+  font: 900 65px/.95 var(--display);
 }
 
 .feature-panel p,
@@ -1604,7 +1640,7 @@ h1, h2, h3, p {
 
 .prose-panel h2 {
   margin-top: 35px;
-  font: 800 35px var(--display);
+  font: 800 35px/1.1 var(--display);
 }
 
 /* CONTACTS */
@@ -1628,17 +1664,13 @@ h1, h2, h3, p {
 }
 
 .contact-card h2 {
-  font: 700 27px var(--display);
+  font: 700 27px/1.1 var(--display);
   overflow-wrap: anywhere;
 }
 
 .contact-card p {
   color: var(--muted);
   font-size: 10px;
-}
-
-.muted-note {
-  margin-top: 25px;
 }
 
 /* MINI GAME */
@@ -1890,7 +1922,8 @@ h1, h2, h3, p {
   }
 
   .intro-opening h1 {
-    font-size: clamp(72px,16vw,115px);
+    font-size: clamp(64px,14vw,105px);
+    line-height: .95;
   }
 
   .intro-opening-motto {
@@ -1921,7 +1954,8 @@ h1, h2, h3, p {
   }
 
   .intro-section-heading h2 {
-    font-size: clamp(52px,11vw,80px);
+    font-size: clamp(48px,10vw,75px);
+    line-height: 1.08;
   }
 
   .intro-manifesto-text {
@@ -1941,7 +1975,8 @@ h1, h2, h3, p {
   }
 
   .intro-timeline-heading h2 {
-    font-size: 75px;
+    font-size: clamp(58px,12vw,75px);
+    line-height: 1.08;
   }
 
   .intro-timeline-list::before {
@@ -1972,7 +2007,8 @@ h1, h2, h3, p {
   }
 
   .intro-history-content h3 {
-    font-size: 34px;
+    font-size: 32px;
+    line-height: 1.1;
   }
 
   .intro-history-content p {
@@ -1985,7 +2021,8 @@ h1, h2, h3, p {
   }
 
   .intro-values h2 {
-    font-size: clamp(70px,14vw,110px);
+    font-size: clamp(58px,11vw,90px);
+    line-height: 1.08;
   }
 
   .intro-values > p {
@@ -1997,7 +2034,8 @@ h1, h2, h3, p {
   }
 
   .intro-social h2 {
-    font-size: 75px;
+    font-size: clamp(48px,10vw,70px);
+    line-height: 1.08;
   }
 
   .intro-destinations {
@@ -2005,7 +2043,8 @@ h1, h2, h3, p {
   }
 
   .intro-destinations-heading h2 {
-    font-size: clamp(72px,14vw,110px);
+    font-size: clamp(58px,11vw,90px);
+    line-height: 1.08;
   }
 
   .intro-destination-grid {
@@ -2014,6 +2053,10 @@ h1, h2, h3, p {
 
   .intro-destination {
     min-height: 220px;
+  }
+
+  .intro-destination h3 {
+    font-size: 36px;
   }
 
   .intro-final-mark {
@@ -2042,9 +2085,9 @@ h1, h2, h3, p {
 
   .hero h1 {
     margin: 28px 0 24px;
-    font-size: clamp(76px,16.5vw,125px);
-    line-height: .78;
-    letter-spacing: -1.5px;
+    font-size: clamp(68px,14vw,110px);
+    line-height: .95;
+    letter-spacing: -1px;
   }
 
   .hero p {
@@ -2186,7 +2229,8 @@ h1, h2, h3, p {
   }
 
   .intro-opening h1 {
-    font-size: 17vw;
+    font-size: 15vw;
+    letter-spacing: -1px;
   }
 
   .intro-hawk {
@@ -2198,7 +2242,7 @@ h1, h2, h3, p {
   }
 
   .intro-history-content h3 {
-    font-size: 30px;
+    font-size: 29px;
   }
 
   .hero {
@@ -2206,7 +2250,7 @@ h1, h2, h3, p {
   }
 
   .hero h1 {
-    font-size: 17vw;
+    font-size: 15vw;
   }
 
   .hero p {
