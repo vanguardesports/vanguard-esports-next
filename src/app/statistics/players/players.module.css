@@ -1,0 +1,286 @@
+
+.page {
+  min-height: 100vh;
+  padding: 34px 5%;
+  color: #f2f2f2;
+  background:
+    radial-gradient(ellipse at 75% 12%, rgba(255,255,255,.06), transparent 35%),
+    #090a0c;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #292b2f;
+}
+
+.back {
+  color: #e4e5e7;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.database,
+.eyebrow {
+  color: #858991;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.hero {
+  position: relative;
+  padding: 85px 0 65px;
+  border-bottom: 1px solid #292b2f;
+}
+
+.hero h1 {
+  margin: 22px 0;
+  font-size: clamp(58px, 10vw, 115px);
+  line-height: .85;
+  letter-spacing: -5px;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #777b82;
+}
+
+.hero p {
+  max-width: 440px;
+  color: #a4a7ad;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.total strong {
+  font-size: 38px;
+}
+
+.total span {
+  color: #858991;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.directory {
+  padding: 60px 0 75px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.heading h2 {
+  margin: 12px 0 0;
+  font-size: clamp(23px, 4vw, 36px);
+  letter-spacing: -1px;
+}
+
+.count {
+  color: #92969d;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.search {
+  width: 100%;
+  padding: 17px 18px;
+  color: #f2f2f2;
+  background: #141518;
+  border: 1px solid #35373c;
+  outline: none;
+  font-size: 13px;
+  transition: border-color .2s ease;
+}
+
+.search:focus {
+  border-color: #bfc2c8;
+}
+
+.search::placeholder {
+  color: #777b82;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0 28px;
+}
+
+.filters button {
+  padding: 10px 17px;
+  color: #92969d;
+  background: transparent;
+  border: 1px solid #35373c;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: .2s ease;
+}
+
+.filters button:hover,
+.filters button.activeFilter {
+  color: #090a0c;
+  background: #e5e6e8;
+  border-color: #e5e6e8;
+}
+
+.list {
+  border-top: 1px solid #35373c;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 35px 48px minmax(0, 1fr) 110px 25px;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 14px 12px;
+  color: #f2f2f2;
+  text-decoration: none;
+  border-bottom: 1px solid #292b2f;
+  transition: background .2s ease, padding .2s ease;
+}
+
+.player:hover {
+  padding-left: 19px;
+  background: #17191d;
+}
+
+.number {
+  color: #656970;
+  font-size: 10px;
+}
+
+.avatar {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #e8e9eb;
+  background: linear-gradient(145deg, #34373d, #17191d);
+  border: 1px solid #484b51;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.identity strong {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+}
+
+.identity small {
+  color: #777b82;
+  font-size: 10px;
+}
+
+.team {
+  color: #a5a8ae;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-align: right;
+}
+
+.arrow {
+  color: #92969d;
+  font-size: 18px;
+  text-align: right;
+}
+
+.empty {
+  padding: 45px 15px;
+  color: #858991;
+  text-align: center;
+  font-size: 13px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 22px;
+  border-top: 1px solid #292b2f;
+  color: #777b82;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 22px 18px;
+  }
+
+  .topline {
+    align-items: flex-start;
+  }
+
+  .database {
+    text-align: right;
+  }
+
+  .hero {
+    padding: 65px 0 50px;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 13vw, 78px);
+    letter-spacing: -3px;
+  }
+
+  .player {
+    grid-template-columns: 22px 39px minmax(0, 1fr) 20px;
+    gap: 10px;
+    min-height: 76px;
+    padding: 12px 4px;
+  }
+
+  .avatar {
+    width: 37px;
+    height: 37px;
+  }
+
+  .team {
+    display: none;
+  }
+
+  .identity strong {
+    font-size: 13px;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player,
+  .filters button,
+  .search {
+    transition: none;
+  }
+}
