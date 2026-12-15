@@ -1,6 +1,10 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  getMatchesByPlayer,
+  getPlayerMapStats,
+} from "@/data/statistics";
 
 const players = [
   { nick: "l1nex", team: "Academy", role: "Captain" },
@@ -45,18 +49,55 @@ export default async function PlayerProfile({
   const { nickname } = await params;
 
   const player = players.find(
-    (item) => item.nick.toLowerCase() === decodeURIComponent(nickname).toLowerCase()
+    (item) =>
+      item.nick.toLowerCase() === nickname.toLowerCase()
   );
 
   if (!player) notFound();
 
+  const mapStats = getPlayerMapStats(player.nick);
+  const playerMatches = getMatchesByPlayer(player.nick);
+
+  const ratings = mapStats
+    .map((item) => item.stats.rating)
+    .filter((rating): rating is number => rating !== undefined);
+
+  const averageRating =
+    ratings.length > 0
+      ? (
+          ratings.reduce((sum, rating) => sum + rating, 0) /
+          ratings.length
+        ).toFixed(2)
+      : "—";
+
+  const totalKills = mapStats.reduce(
+    (sum, item) => sum + (item.stats.kills ?? 0),
+    0
+  );
+
+  const totalDeaths = mapStats.reduce(
+    (sum, item) => sum + (item.stats.deaths ?? 0),
+    0
+  );
+
+  const hasKillDeathData = mapStats.some(
+    (item) =>
+      item.stats.kills !== undefined &&
+      item.stats.deaths !== undefined
+  );
+
+  const kd =
+    hasKillDeathData && totalDeaths > 0
+      ? (totalKills / totalDeaths).toFixed(2)
+      : "—";
+
   const stats = [
-    { label: "Rating 2.0", value: "—" },
-    { label: "K/D", value: "—" },
+    { label: "AVERAGE RATING", value: averageRating },
+    { label: "K/D", value: kd },
+    { label: "MAPS WITH DATA", value: String(mapStats.length) },
+    { label: "MATCHES WITH DATA", value: String(playerMatches.length) },
     { label: "ADR", value: "—" },
     { label: "KAST", value: "—" },
-    { label: "HS%", value: "—" },
-    { label: "Impact", value: "—" },
   ];
 
   return (
@@ -160,7 +201,7 @@ export default async function PlayerProfile({
           margin: "12px 0 28px",
           fontSize: 30
         }}>
-          Общая статистика
+          Индивидуальная статистика
         </h2>
 
         <div style={{
@@ -198,13 +239,95 @@ export default async function PlayerProfile({
           fontSize: 11,
           lineHeight: 1.7
         }}>
-          Индивидуальные показатели будут опубликованы после
-          проверки статистики официальных матчей.
+          Рейтинг рассчитан только по картам, для которых
+          имеются подтверждённые индивидуальные данные.
+          Это не полный карьерный показатель.
         </p>
       </section>
 
       <section style={{
-        padding: "35px 0",
+        padding: "35px 0 55px",
+        borderTop: "1px solid #292b2f"
+      }}>
+        <div style={{
+          color: "#92969d",
+          fontSize: 10,
+          letterSpacing: 3
+        }}>
+          MAP PERFORMANCE
+        </div>
+
+        <h2 style={{ margin: "12px 0 25px", fontSize: 27 }}>
+          Показатели по картам
+        </h2>
+
+        {mapStats.length > 0 ? (
+          <div style={{
+            display: "grid",
+            gap: 10
+          }}>
+            {mapStats.map((item, index) => (
+              <div key={`${item.match.id}-${item.map.name}-${index}`}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 15,
+                  padding: "20px",
+                  background: "#141518",
+                  border: "1px solid #303238"
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: 15 }}>
+                    {item.map.name}
+                  </strong>
+                  <div style={{
+                    marginTop: 7,
+                    color: "#858991",
+                    fontSize: 11
+                  }}>
+                    {item.match.opponent} · {item.match.tournament}
+                  </div>
+                </div>
+
+                <div style={{
+                  display: "flex",
+                  gap: 20,
+                  flexWrap: "wrap",
+                  color: "#c5c7cb",
+                  fontSize: 12
+                }}>
+                  {item.stats.kills !== undefined &&
+                   item.stats.deaths !== undefined &&
+                   item.stats.assists !== undefined && (
+                    <span>
+                      {item.stats.kills}/{item.stats.deaths}/{item.stats.assists}
+                    </span>
+                  )}
+
+                  <span>
+                    Rating: {item.stats.rating ?? "—"}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p style={{
+            color: "#858991",
+            fontSize: 13,
+            lineHeight: 1.7
+          }}>
+            Подтверждённые индивидуальные показатели этого
+            игрока пока не внесены в базу.
+          </p>
+        )}
+      </section>
+
+      <section style={{
+        padding: "35px 0 55px",
         borderTop: "1px solid #292b2f"
       }}>
         <div style={{
@@ -215,18 +338,65 @@ export default async function PlayerProfile({
           MATCH HISTORY
         </div>
 
-        <h2 style={{ margin: "12px 0", fontSize: 27 }}>
-          История матчей
+        <h2 style={{ margin: "12px 0 25px", fontSize: 27 }}>
+          Матчи с подтверждёнными показателями
         </h2>
 
-        <p style={{
-          color: "#858991",
-          fontSize: 13,
-          lineHeight: 1.7
-        }}>
-          История выступлений и индивидуальные показатели по картам
-          появятся в этом разделе после подключения базы матчей.
-        </p>
+        {playerMatches.length > 0 ? (
+          <div style={{ display: "grid", gap: 10 }}>
+            {playerMatches.map((match) => (
+              <div key={match.id} style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 12,
+                padding: 20,
+                background: "#141518",
+                border: "1px solid #303238"
+              }}>
+                <div>
+                  <strong>{match.opponent}</strong>
+                  <div style={{
+                    marginTop: 7,
+                    color: "#858991",
+                    fontSize: 11
+                  }}>
+                    {match.tournament} · {match.stage}
+                  </div>
+                </div>
+
+                <div style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 14
+                }}>
+                  <span style={{
+                    color: match.result === "win" ? "#a9c5ad" : "#c99b9b",
+                    fontWeight: 700
+                  }}>
+                    {match.score}
+                  </span>
+                  <span style={{
+                    color: "#858991",
+                    fontSize: 11
+                  }}>
+                    {match.team}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p style={{
+            color: "#858991",
+            fontSize: 13,
+            lineHeight: 1.7
+          }}>
+            Матчи с подтверждёнными индивидуальными показателями
+            пока отсутствуют.
+          </p>
+        )}
       </section>
 
       <footer style={{
