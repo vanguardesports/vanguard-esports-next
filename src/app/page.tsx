@@ -1,4 +1,8 @@
+
 import Link from "next/link";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const assetPath = (path: string) => `${basePath}${path}`;
 
 const history = [
   {
@@ -62,7 +66,7 @@ const destinations = [
 
 export default function IntroPage() {
   return (
-    <main className="intro-page">
+    <div className="intro-page">
       <section className="intro-opening">
         <div className="intro-opening-glow" />
 
@@ -73,7 +77,7 @@ export default function IntroPage() {
 
           <img
             className="intro-hawk"
-            src="/hawk.png"
+            src={assetPath("/hawk.png")}
             alt="Vanguard Esports Hawk"
           />
 
@@ -94,7 +98,7 @@ export default function IntroPage() {
         </div>
 
         <div className="intro-corner-logo">
-          <img src="/vt.png" alt="Vanguard VT" />
+          <img src={assetPath("/vt.png")} alt="Vanguard VT" />
         </div>
 
         <span className="intro-side-label">
@@ -105,10 +109,20 @@ export default function IntroPage() {
       <section className="intro-manifesto" id="history">
         <div className="intro-section-heading">
           <span className="intro-overline">OUR STORY / 2026</span>
-          <h2>
+          <h2
+            style={{
+              maxWidth: "100%",
+              fontSize: "clamp(38px, 7.2vw, 105px)",
+              letterSpacing: "-0.045em",
+              lineHeight: 0.98,
+              overflowWrap: "break-word",
+            }}
+          >
             КАЖДЫЙ ПУТЬ
             <br />
-            <span>С ЧЕГО-ТО НАЧИНАЕТСЯ.</span>
+            <span>С ЧЕГО-ТО</span>
+            <br />
+            <span>НАЧИНАЕТСЯ.</span>
           </h2>
         </div>
 
@@ -171,14 +185,28 @@ export default function IntroPage() {
         </p>
 
         <div className="intro-values-signature">
-          <img src="/vt.png" alt="VT" />
+          <img src={assetPath("/vt.png")} alt="VT" />
           <span>VANGUARD ESPORTS</span>
         </div>
       </section>
 
       <section className="intro-social">
         <span className="intro-overline">STAY CONNECTED</span>
-        <h2>ОСТАВАЙТЕСЬ<br />С НАМИ.</h2>
+
+        <h2
+          style={{
+            maxWidth: "100%",
+            fontSize: "clamp(38px, 7.5vw, 110px)",
+            letterSpacing: "-0.045em",
+            lineHeight: 0.98,
+            overflowWrap: "break-word",
+          }}
+        >
+          ОСТАВАЙТЕСЬ
+          <br />
+          С НАМИ.
+        </h2>
+
         <p>
           Следите за развитием Vanguard, новостями составов
           и нашими выступлениями.
@@ -219,10 +247,10 @@ export default function IntroPage() {
         </div>
 
         <div className="intro-final-mark">
-          <img src="/vt.png" alt="Vanguard VT" />
+          <img src={assetPath("/vt.png")} alt="Vanguard VT" />
           <span>MORE THAN A TEAM.</span>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
