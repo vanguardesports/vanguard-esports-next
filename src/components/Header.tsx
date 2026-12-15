@@ -32,6 +32,11 @@ const sections = [
       { title: "Турниры и лиги", href: "/tournaments/" },
     ],
   },
+  {
+    number: "05",
+    title: "Статистика",
+    href: "/statistics/",
+  },
 ];
 
 export default function Header() {
