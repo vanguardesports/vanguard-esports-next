@@ -1,55 +1,92 @@
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import {
   getMatchesByTeam,
-  getTeamSummary,
   getPlayedMaps,
+  getTeamAnalytics,
   type TeamName,
   type Match,
 } from "@/data/statistics";
 
-const teamInfo: Record<
-  string,
-  {
-    name: TeamName;
-    title: string;
-    subtitle: string;
-    players: string[];
-    substitutes: string[];
-    achievement: string;
-  }
-> = {
+type TeamInfo = {
+  id: string;
+  name: TeamName;
+  title: string;
+  description: string;
+  status: string;
+  players: string[];
+  substitutes: string[];
+  captain: string;
+};
+
+const teamInfo: Record<string, TeamInfo> = {
   main: {
+    id: "main",
     name: "Main",
-    title: "VANGUARD MAIN",
-    subtitle: "Основной состав",
-    players: ["eerrrr", "marszak", "Bonus_0", "Katanafire", "dansik1"],
+    title: "Vanguard Main",
+    description: "Основной соревновательный состав организации.",
+    status: "MAIN ROSTER",
+    captain: "Katanafire",
+    players: [
+      "eerrrr",
+      "marszak",
+      "Bonus_0",
+      "Katanafire",
+      "dansik1",
+    ],
     substitutes: ["Whyallmute", "R3vennnnn44"],
-    achievement: "Участие в Heaven Cup Ascension",
   },
+
   academy: {
+    id: "academy",
     name: "Academy",
-    title: "VANGUARD ACADEMY",
-    subtitle: "Академический состав",
-    players: ["l1nex", "rodyaipoteka", "QweeZ", "LunariX", "ShArikS"],
+    title: "Vanguard Academy",
+    description: "Академический состав Vanguard Esports.",
+    status: "ACADEMY ROSTER",
+    captain: "l1nex",
+    players: [
+      "l1nex",
+      "rodyaipoteka",
+      "QweeZ",
+      "LunariX",
+      "ShArikS",
+    ],
     substitutes: [],
-    achievement: "Чемпион EGX League",
   },
+
   junior: {
+    id: "junior",
     name: "Junior",
-    title: "VANGUARD JUNIOR",
-    subtitle: "Молодёжный состав",
-    players: ["Sirovim", "Hhaakyyyuuu", "Marcelinex00", "dark3n"],
+    title: "Vanguard Junior",
+    description: "Молодёжное направление организации.",
+    status: "JUNIOR ROSTER",
+    captain: "Не назначен",
+    players: [
+      "Sirovim",
+      "Hhaakyyyuuu",
+      "Marcelinex00",
+      "dark3n",
+      "OPEN SLOT",
+    ],
     substitutes: [],
-    achievement: "Открытый слот набора",
   },
+
   united: {
+    id: "united",
     name: "United",
-    title: "VANGUARD UNITED",
-    subtitle: "Соревновательный состав",
-    players: ["Vanil4k", "hardp0wer", "Hatr1", "Bloodik", "m1racle"],
+    title: "Vanguard United",
+    description: "Дополнительный соревновательный состав организации.",
+    status: "UNITED ROSTER",
+    captain: "Vanil4k",
+    players: [
+      "Vanil4k",
+      "hardp0wer",
+      "Hatr1",
+      "Bloodik",
+      "m1racle",
+    ],
     substitutes: ["Sos1ska", "todoroki"],
-    achievement: "Полуфинал EGX League",
   },
 };
 
@@ -57,52 +94,224 @@ export function generateStaticParams() {
   return Object.keys(teamInfo).map((team) => ({ team }));
 }
 
-function dateLabel(date: string | null) {
+function formatDate(date: string | null) {
   if (!date) return "Дата не указана";
 
-  const [year, month, day] = date.split("-");
-  return `${day}.${month}.${year}`;
-}
-
-function mapRecord(match: Match) {
-  const maps = getPlayedMaps(match);
-
-  let wins = 0;
-  let losses = 0;
-
-  maps.forEach((map) => {
-    if (!map.score) return;
-
-    const [teamScore, opponentScore] = map.score.split(":").map(Number);
-
-    if (!Number.isFinite(teamScore) || !Number.isFinite(opponentScore)) {
-      return;
-    }
-
-    if (teamScore > opponentScore) wins++;
-    else if (teamScore < opponentScore) losses++;
+  return new Date(`${date}T00:00:00`).toLocaleDateString("ru-RU", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
   });
-
-  return { wins, losses, maps: maps.length };
 }
 
-function ResultBadge({ result }: { result: "win" | "loss" }) {
-  const won = result === "win";
+function getRoundDifference(forRounds: number, againstRounds: number) {
+  const difference = forRounds - againstRounds;
 
+  return `${difference > 0 ? "+" : ""}${difference}`;
+}
+
+function SectionHeading({
+  number,
+  title,
+  description,
+}: {
+  number: string;
+  title: string;
+  description?: string;
+}) {
   return (
-    <span
+    <div style={{ marginBottom: 22 }}>
+      <div style={{ color: "#858585", fontSize: 11, letterSpacing: 3 }}>
+        {number} / VANGUARD ANALYTICS
+      </div>
+      <h2
+        style={{
+          color: "#f5f5f5",
+          fontSize: 25,
+          margin: "8px 0 5px",
+          fontWeight: 800,
+          letterSpacing: -0.8,
+        }}
+      >
+        {title}
+      </h2>
+      {description && (
+        <p style={{ color: "#858585", fontSize: 13, margin: 0 }}>
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function MetricCard({
+  label,
+  value,
+  detail,
+}: {
+  label: string;
+  value: string | number;
+  detail?: string;
+}) {
+  return (
+    <div
       style={{
-        color: won ? "#8bd5a5" : "#f08c8c",
-        border: `1px solid ${won ? "#315d42" : "#663737"}`,
-        background: won ? "#14251b" : "#281719",
-        padding: "5px 9px",
-        fontSize: 10,
-        fontWeight: 900,
-        letterSpacing: 1,
+        background: "linear-gradient(145deg, #171717, #101010)",
+        border: "1px solid #292929",
+        borderRadius: 13,
+        padding: "20px 19px",
+        minWidth: 0,
       }}
     >
-      {won ? "VICTORY" : "DEFEAT"}
-    </span>
+      <div
+        style={{
+          color: "#858585",
+          fontSize: 10,
+          letterSpacing: 1.8,
+          fontWeight: 700,
+        }}
+      >
+        {label}
+      </div>
+      <div
+        style={{
+          color: "#f5f5f5",
+          fontSize: 30,
+          fontWeight: 850,
+          marginTop: 10,
+          letterSpacing: -1,
+        }}
+      >
+        {value}
+      </div>
+      {detail && (
+        <div style={{ color: "#777", fontSize: 11, marginTop: 5 }}>
+          {detail}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MatchCard({ match }: { match: Match }) {
+  const playedMaps = getPlayedMaps(match);
+
+  return (
+    <div
+      style={{
+        background: "#111",
+        border: "1px solid #292929",
+        borderRadius: 12,
+        padding: 18,
+        marginBottom: 11,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          gap: 12,
+          flexWrap: "wrap",
+        }}
+      >
+        <div>
+          <div style={{ color: "#858585", fontSize: 11 }}>
+            {match.tournament} · {match.stage}
+          </div>
+          <div
+            style={{
+              color: "#f5f5f5",
+              fontSize: 17,
+              fontWeight: 800,
+              marginTop: 6,
+            }}
+          >
+            Vanguard {match.team} <span style={{ color: "#777" }}>vs</span>{" "}
+            {match.opponent}
+          </div>
+          <div style={{ color: "#777", fontSize: 11, marginTop: 5 }}>
+            {formatDate(match.date)}
+            {match.format ? ` · ${match.format}` : ""}
+          </div>
+        </div>
+
+        <div style={{ textAlign: "right" }}>
+          <div
+            style={{
+              color: match.result === "win" ? "#8bd5a0" : "#e18b8b",
+              fontSize: 11,
+              fontWeight: 800,
+              letterSpacing: 1,
+            }}
+          >
+            {match.result === "win" ? "VICTORY" : "DEFEAT"}
+          </div>
+          <div
+            style={{
+              color: "#fff",
+              fontSize: 25,
+              fontWeight: 850,
+              marginTop: 4,
+            }}
+          >
+            {match.score}
+          </div>
+        </div>
+      </div>
+
+      {playedMaps.length > 0 && (
+        <div
+          style={{
+            display: "flex",
+            gap: 8,
+            flexWrap: "wrap",
+            marginTop: 16,
+          }}
+        >
+          {playedMaps.map((map, index) => (
+            <div
+              key={`${match.id}-${map.name}-${index}`}
+              style={{
+                background: "#1c1c1c",
+                border: "1px solid #303030",
+                borderRadius: 7,
+                padding: "8px 11px",
+                display: "flex",
+                gap: 9,
+                alignItems: "center",
+              }}
+            >
+              <span style={{ color: "#aaa", fontSize: 11 }}>
+                {map.name}
+              </span>
+              <span style={{ color: "#fff", fontSize: 12, fontWeight: 800 }}>
+                {map.score}
+              </span>
+              {map.overtime && (
+                <span style={{ color: "#999", fontSize: 9 }}>OT</span>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {match.notes && match.notes.length > 0 && (
+        <div style={{ marginTop: 12 }}>
+          {match.notes.map((note, index) => (
+            <div
+              key={index}
+              style={{
+                color: "#777",
+                fontSize: 11,
+                lineHeight: 1.6,
+              }}
+            >
+              {note}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -111,491 +320,528 @@ export default async function TeamProfilePage({
 }: {
   params: Promise<{ team: string }>;
 }) {
-  const { team: slug } = await params;
-  const info = teamInfo[slug];
+  const { team: teamId } = await params;
+  const info = teamInfo[teamId.toLowerCase()];
 
-  if (!info) {
-    return (
-      <main style={pageStyle}>
-        <h1>TEAM NOT FOUND</h1>
-        <Link href="/statistics/teams/" style={linkStyle}>
-          Вернуться к составам
-        </Link>
-      </main>
-    );
-  }
+  if (!info) notFound();
 
-  const teamMatches = getMatchesByTeam(info.name);
-  const summary = getTeamSummary(info.name);
+  const team = info.name;
+  const analytics = getTeamAnalytics(team);
+  const teamMatches = getMatchesByTeam(team);
 
-  const allMapStats = teamMatches.reduce(
-    (total, match) => {
-      const record = mapRecord(match);
-      total.maps += record.maps;
-      total.wins += record.wins;
-      total.losses += record.losses;
-      return total;
-    },
-    { maps: 0, wins: 0, losses: 0 }
+  const summary = analytics.summary;
+  const roundDifference = getRoundDifference(
+    analytics.totalRoundsFor,
+    analytics.totalRoundsAgainst
   );
 
-  const tournaments = [...new Set(teamMatches.map((match) => match.tournament))];
-
-  const technicalMatches = teamMatches.filter(
-    (match) =>
-      match.maps.length === 0 ||
-      match.maps.some((map) => map.technical)
-  ).length;
-
-  const sortedMatches = [...teamMatches].sort((a, b) => {
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-    return b.date.localeCompare(a.date);
-  });
+  const sortedMatches = [...teamMatches].sort((a, b) =>
+    (b.date ?? "").localeCompare(a.date ?? "")
+  );
 
   return (
-    <main style={pageStyle}>
-      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-        <Link href="/statistics/teams/" style={backStyle}>
-          ← ВСЕ СОСТАВЫ
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#080808",
+        color: "#f5f5f5",
+        padding: "35px 20px 90px",
+      }}
+    >
+      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+        <Link
+          href="/statistics/teams/"
+          style={{
+            color: "#999",
+            textDecoration: "none",
+            fontSize: 12,
+            letterSpacing: 1,
+          }}
+        >
+          ← ВСЕ КОМАНДЫ
         </Link>
 
-        <div style={eyebrow}>VANGUARD ESPORTS / ANALYTICS / TEAM PROFILE</div>
-
-        <section style={heroStyle}>
-          <div style={emblemStyle}>VT</div>
-          <div style={{ flex: 1 }}>
-            <div style={eyebrow}>{info.subtitle.toUpperCase()}</div>
-            <h1 style={titleStyle}>{info.title}</h1>
-            <p style={mutedStyle}>{info.achievement}</p>
-          </div>
-          <div style={statusStyle}>OFFICIAL ROSTER</div>
-        </section>
-
-        <nav style={navStyle}>
-          <a href="#overview" style={navLinkStyle}>Обзор</a>
-          <a href="#matches" style={navLinkStyle}>Матчи</a>
-          <a href="#roster" style={navLinkStyle}>Игроки</a>
-          <a href="#tournaments" style={navLinkStyle}>Турниры</a>
-        </nav>
-
-        <section id="overview" style={sectionStyle}>
-          <div style={sectionLabel}>01 / TEAM OVERVIEW</div>
-          <h2 style={headingStyle}>Общая статистика</h2>
-
-          <div style={statsGrid}>
-            <StatCard label="МАТЧИ" value={summary.matches} />
-            <StatCard label="ПОБЕДЫ" value={summary.wins} />
-            <StatCard label="ПОРАЖЕНИЯ" value={summary.losses} />
-            <StatCard label="WIN RATE" value={`${summary.winRate}%`} />
-            <StatCard label="СЫГРАНО КАРТ" value={allMapStats.maps} />
-            <StatCard label="ПОБЕДЫ НА КАРТАХ" value={allMapStats.wins} />
-            <StatCard label="ПОРАЖЕНИЯ НА КАРТАХ" value={allMapStats.losses} />
-            <StatCard label="ТУРНИРЫ" value={tournaments.length} />
+        {/* TEAM HEADER */}
+        <section
+          style={{
+            marginTop: 25,
+            padding: "34px 30px",
+            border: "1px solid #303030",
+            borderRadius: 17,
+            background:
+              "radial-gradient(ellipse at 85% 20%, #292929 0%, #151515 35%, #0d0d0d 75%)",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          <div
+            style={{
+              color: "#aaa",
+              fontSize: 10,
+              letterSpacing: 3,
+              fontWeight: 800,
+            }}
+          >
+            {info.status}
           </div>
 
-          <p style={footnoteStyle}>
-            Учитываются официальные матчи из центральной базы.
-            Технические результаты входят в матчевый баланс, но
-            технические карты не учитываются в сыгранных картах.
+          <h1
+            style={{
+              fontSize: "clamp(34px, 7vw, 58px)",
+              fontWeight: 900,
+              letterSpacing: -2,
+              margin: "13px 0 8px",
+            }}
+          >
+            {info.title}
+          </h1>
+
+          <p style={{ color: "#999", fontSize: 14, margin: 0 }}>
+            {info.description}
           </p>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 9,
+              marginTop: 25,
+            }}
+          >
+            <span
+              style={{
+                background: "#242424",
+                border: "1px solid #3a3a3a",
+                borderRadius: 30,
+                padding: "8px 13px",
+                color: "#ddd",
+                fontSize: 11,
+              }}
+            >
+              CS2
+            </span>
+            <span
+              style={{
+                background: "#242424",
+                border: "1px solid #3a3a3a",
+                borderRadius: 30,
+                padding: "8px 13px",
+                color: "#ddd",
+                fontSize: 11,
+              }}
+            >
+              Captain: {info.captain}
+            </span>
+            <span
+              style={{
+                background: "#242424",
+                border: "1px solid #3a3a3a",
+                borderRadius: 30,
+                padding: "8px 13px",
+                color: "#ddd",
+                fontSize: 11,
+              }}
+            >
+              {info.players.length} roster slots
+            </span>
+          </div>
         </section>
 
-        <section id="matches" style={sectionStyle}>
-          <div style={sectionLabel}>02 / MATCH HISTORY</div>
-          <h2 style={headingStyle}>История матчей</h2>
+        {/* OVERALL METRICS */}
+        <section style={{ marginTop: 45 }}>
+          <SectionHeading
+            number="01"
+            title="Общая статистика"
+            description="Официальные матчи Vanguard Esports."
+          />
 
-          {sortedMatches.length === 0 ? (
-            <EmptyState text="Официальные матчи пока не внесены." />
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(145px, 1fr))",
+              gap: 12,
+            }}
+          >
+            <MetricCard
+              label="MATCHES"
+              value={summary.matches}
+              detail="Официальные матчи"
+            />
+            <MetricCard
+              label="WIN RATE"
+              value={`${summary.winRate}%`}
+              detail="Доля побед"
+            />
+            <MetricCard
+              label="WINS"
+              value={summary.wins}
+              detail="Победы"
+            />
+            <MetricCard
+              label="LOSSES"
+              value={summary.losses}
+              detail="Поражения"
+            />
+            <MetricCard
+              label="MAPS PLAYED"
+              value={analytics.playedMaps}
+              detail="Сыгранные карты"
+            />
+            <MetricCard
+              label="ROUND DIFFERENCE"
+              value={roundDifference}
+              detail={`${analytics.totalRoundsFor} : ${analytics.totalRoundsAgainst}`}
+            />
+          </div>
+        </section>
+
+        {/* MAP ANALYTICS */}
+        <section style={{ marginTop: 50 }}>
+          <SectionHeading
+            number="02"
+            title="Аналитика карт"
+            description="Результаты только реально сыгранных карт. Технические результаты исключены."
+          />
+
+          {analytics.mapStats.length === 0 ? (
+            <div
+              style={{
+                padding: 25,
+                border: "1px solid #292929",
+                borderRadius: 12,
+                color: "#888",
+                background: "#111",
+                fontSize: 13,
+              }}
+            >
+              Пока нет подтверждённых результатов сыгранных карт.
+            </div>
           ) : (
-            <div style={{ display: "grid", gap: 12 }}>
-              {sortedMatches.map((match) => {
-                const record = mapRecord(match);
-
-                return (
-                  <article key={match.id} style={matchStyle}>
-                    <div style={matchTopStyle}>
-                      <span style={eyebrow}>{match.tournament}</span>
-                      <span style={dateStyle}>{dateLabel(match.date)}</span>
-                    </div>
-
-                    <div style={matchMainStyle}>
-                      <div style={{ flex: 1 }}>
-                        <div style={opponentStyle}>{match.opponent}</div>
-                        <div style={mutedSmallStyle}>
-                          {match.stage}
-                          {match.format ? ` · ${match.format}` : ""}
-                        </div>
-                      </div>
-
-                      <div style={scoreStyle}>{match.score}</div>
-                      <ResultBadge result={match.result} />
-                    </div>
-
-                    {match.maps.length > 0 && (
-                      <div style={mapListStyle}>
-                        {match.maps.map((map, index) => (
-                          <div key={`${match.id}-${index}`} style={mapRowStyle}>
-                            <span>{map.name}</span>
-                            <span style={{ color: "#c5cad1" }}>
-                              {map.technical
-                                ? "Технический результат"
-                                : map.score ?? "Счёт неизвестен"}
-                              {map.overtime ? " · OT" : ""}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {match.maps.length === 0 && (
-                      <div style={technicalNoteStyle}>
-                        Технический результат — карты не проводились.
-                      </div>
-                    )}
-
-                    {match.notes?.map((note, index) => (
-                      <p key={index} style={noteStyle}>{note}</p>
+            <div
+              style={{
+                overflowX: "auto",
+                border: "1px solid #292929",
+                borderRadius: 12,
+                background: "#111",
+              }}
+            >
+              <table
+                style={{
+                  width: "100%",
+                  minWidth: 570,
+                  borderCollapse: "collapse",
+                  textAlign: "left",
+                }}
+              >
+                <thead>
+                  <tr style={{ color: "#888", fontSize: 10, letterSpacing: 1 }}>
+                    {[
+                      "MAP",
+                      "PLAYED",
+                      "W",
+                      "L",
+                      "WIN RATE",
+                      "ROUNDS",
+                    ].map((heading) => (
+                      <th
+                        key={heading}
+                        style={{
+                          padding: "15px 16px",
+                          borderBottom: "1px solid #303030",
+                        }}
+                      >
+                        {heading}
+                      </th>
                     ))}
-
-                    <div style={matchFooterStyle}>
-                      {record.maps} сыграно карт
-                    </div>
-                  </article>
-                );
-              })}
+                  </tr>
+                </thead>
+                <tbody>
+                  {analytics.mapStats.map((map) => (
+                    <tr key={map.name}>
+                      <td
+                        style={{
+                          padding: "16px",
+                          fontWeight: 800,
+                          borderBottom: "1px solid #242424",
+                        }}
+                      >
+                        {map.name}
+                      </td>
+                      <td style={{ padding: 16, color: "#bbb" }}>
+                        {map.played}
+                      </td>
+                      <td style={{ padding: 16, color: "#8bd5a0" }}>
+                        {map.wins}
+                      </td>
+                      <td style={{ padding: 16, color: "#e18b8b" }}>
+                        {map.losses}
+                      </td>
+                      <td style={{ padding: 16, fontWeight: 800 }}>
+                        {map.winRate}%
+                      </td>
+                      <td style={{ padding: 16, color: "#aaa" }}>
+                        {map.roundsFor}:{map.roundsAgainst}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </section>
 
-        <section id="roster" style={sectionStyle}>
-          <div style={sectionLabel}>03 / ACTIVE ROSTER</div>
-          <h2 style={headingStyle}>Игроки состава</h2>
+        {/* FORM */}
+        <section style={{ marginTop: 50 }}>
+          <SectionHeading
+            number="03"
+            title="Последние результаты"
+            description="Матчи с известной датой, отсортированные от новых к старым."
+          />
 
-          <div style={rosterGrid}>
+          {analytics.form.length === 0 ? (
+            <div
+              style={{
+                color: "#888",
+                background: "#111",
+                border: "1px solid #292929",
+                borderRadius: 12,
+                padding: 22,
+                fontSize: 13,
+              }}
+            >
+              Пока недостаточно датированных матчей для отображения формы.
+            </div>
+          ) : (
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 9,
+                marginBottom: 18,
+              }}
+            >
+              {analytics.form.map((entry) => (
+                <div
+                  key={entry.matchId}
+                  style={{
+                    flex: "1 1 150px",
+                    background: "#141414",
+                    border: "1px solid #303030",
+                    borderRadius: 10,
+                    padding: 13,
+                  }}
+                >
+                  <div
+                    style={{
+                      color: entry.result === "win" ? "#8bd5a0" : "#e18b8b",
+                      fontSize: 10,
+                      fontWeight: 900,
+                      letterSpacing: 1,
+                    }}
+                  >
+                    {entry.result === "win" ? "WIN" : "LOSS"}
+                  </div>
+                  <div style={{ fontSize: 13, fontWeight: 800, marginTop: 7 }}>
+                    vs {entry.opponent}
+                  </div>
+                  <div style={{ fontSize: 20, fontWeight: 900, marginTop: 5 }}>
+                    {entry.score}
+                  </div>
+                  <div style={{ color: "#777", fontSize: 10, marginTop: 6 }}>
+                    {formatDate(entry.date)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* TOURNAMENTS */}
+        <section style={{ marginTop: 50 }}>
+          <SectionHeading
+            number="04"
+            title="Турнирная статистика"
+            description="Результаты команды в отдельных турнирах."
+          />
+
+          {analytics.tournaments.length === 0 ? (
+            <p style={{ color: "#888" }}>Турнирных данных пока нет.</p>
+          ) : (
+            <div style={{ display: "grid", gap: 10 }}>
+              {analytics.tournaments.map((tournament) => (
+                <div
+                  key={tournament.name}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 15,
+                    flexWrap: "wrap",
+                    background: "#111",
+                    border: "1px solid #292929",
+                    borderRadius: 11,
+                    padding: "17px 19px",
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: 15 }}>
+                      {tournament.name}
+                    </div>
+                    <div style={{ color: "#888", fontSize: 11, marginTop: 5 }}>
+                      {tournament.matches} матчей · {tournament.wins} побед ·{" "}
+                      {tournament.losses} поражений
+                    </div>
+                  </div>
+                  <div style={{ textAlign: "right" }}>
+                    <div style={{ fontSize: 22, fontWeight: 900 }}>
+                      {tournament.winRate}%
+                    </div>
+                    <div
+                      style={{
+                        color: "#888",
+                        fontSize: 9,
+                        letterSpacing: 1,
+                      }}
+                    >
+                      WIN RATE
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* MATCH HISTORY */}
+        <section style={{ marginTop: 50 }}>
+          <SectionHeading
+            number="05"
+            title="История матчей"
+            description="Все зарегистрированные официальные матчи состава."
+          />
+
+          {sortedMatches.length === 0 ? (
+            <div style={{ color: "#888", fontSize: 13 }}>
+              Официальных матчей пока нет.
+            </div>
+          ) : (
+            sortedMatches.map((match) => (
+              <MatchCard key={match.id} match={match} />
+            ))
+          )}
+        </section>
+
+        {/* ROSTER */}
+        <section style={{ marginTop: 50 }}>
+          <SectionHeading
+            number="06"
+            title="Состав команды"
+            description="Текущий ростер Vanguard Esports."
+          />
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              gap: 10,
+            }}
+          >
             {info.players.map((player, index) => (
-              <Link
+              <div
                 key={player}
-                href={`/statistics/players/${encodeURIComponent(player)}/`}
-                style={playerStyle}
+                style={{
+                  background: "#141414",
+                  border: "1px solid #303030",
+                  borderRadius: 10,
+                  padding: 17,
+                }}
               >
-                <span style={playerNumberStyle}>0{index + 1}</span>
-                <span style={{ fontWeight: 800 }}>{player}</span>
-                <span style={{ marginLeft: "auto", color: "#777f8a" }}>↗</span>
-              </Link>
+                <div style={{ color: "#777", fontSize: 10 }}>
+                  PLAYER 0{index + 1}
+                </div>
+                <div
+                  style={{
+                    color: player === "OPEN SLOT" ? "#888" : "#fff",
+                    fontSize: 16,
+                    fontWeight: 800,
+                    marginTop: 7,
+                  }}
+                >
+                  {player}
+                </div>
+                {player === info.captain && (
+                  <div
+                    style={{
+                      color: "#aaa",
+                      fontSize: 9,
+                      marginTop: 7,
+                      letterSpacing: 1,
+                    }}
+                  >
+                    TEAM CAPTAIN
+                  </div>
+                )}
+                {player === "OPEN SLOT" && (
+                  <div style={{ color: "#888", fontSize: 9, marginTop: 7 }}>
+                    RECRUITMENT
+                  </div>
+                )}
+              </div>
             ))}
           </div>
 
-          {info.name === "Junior" && (
-            <div style={technicalNoteStyle}>
-              Открытый слот — набор пятого игрока.
-            </div>
-          )}
-
           {info.substitutes.length > 0 && (
-            <>
-              <h3 style={subheadingStyle}>Запасные игроки</h3>
-              <div style={rosterGrid}>
+            <div style={{ marginTop: 22 }}>
+              <div
+                style={{
+                  color: "#888",
+                  fontSize: 10,
+                  letterSpacing: 2,
+                  marginBottom: 12,
+                }}
+              >
+                SUBSTITUTES
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>
                 {info.substitutes.map((player) => (
-                  <Link
+                  <span
                     key={player}
-                    href={`/statistics/players/${encodeURIComponent(player)}/`}
-                    style={playerStyle}
+                    style={{
+                      background: "#171717",
+                      border: "1px solid #303030",
+                      borderRadius: 7,
+                      padding: "10px 13px",
+                      fontSize: 12,
+                      color: "#ccc",
+                    }}
                   >
-                    <span style={{ color: "#858c97", fontSize: 11 }}>SUB</span>
-                    <span style={{ fontWeight: 800 }}>{player}</span>
-                    <span style={{ marginLeft: "auto", color: "#777f8a" }}>↗</span>
-                  </Link>
+                    {player}
+                  </span>
                 ))}
               </div>
-            </>
-          )}
-        </section>
-
-        <section id="tournaments" style={sectionStyle}>
-          <div style={sectionLabel}>04 / COMPETITIONS</div>
-          <h2 style={headingStyle}>Турниры и лиги</h2>
-
-          {tournaments.length === 0 ? (
-            <EmptyState text="Турнирные выступления пока не зарегистрированы." />
-          ) : (
-            <div style={{ display: "grid", gap: 10 }}>
-              {tournaments.map((tournament) => {
-                const tournamentMatches = teamMatches.filter(
-                  (match) => match.tournament === tournament
-                );
-                const wins = tournamentMatches.filter(
-                  (match) => match.result === "win"
-                ).length;
-
-                return (
-                  <div key={tournament} style={tournamentStyle}>
-                    <div>
-                      <div style={opponentStyle}>{tournament}</div>
-                      <div style={mutedSmallStyle}>
-                        {tournamentMatches.length} матчей
-                      </div>
-                    </div>
-                    <div style={{ textAlign: "right" }}>
-                      <div style={{ fontWeight: 900 }}>{wins} побед</div>
-                      <div style={mutedSmallStyle}>
-                        {tournamentMatches.length - wins} поражений
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
             </div>
           )}
         </section>
 
-        <footer style={footerStyle}>
-          VANGUARD ESPORTS · MORE THAN A TEAM.
-          <div style={{ marginTop: 8 }}>
-            Данные отображают только подтверждённые официальные результаты.
-          </div>
-        </footer>
+        {/* FOOTER */}
+        <div
+          style={{
+            marginTop: 65,
+            paddingTop: 22,
+            borderTop: "1px solid #292929",
+            display: "flex",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 12,
+            color: "#666",
+            fontSize: 10,
+            letterSpacing: 1,
+          }}
+        >
+          <span>VANGUARD ESPORTS · MORE THAN A TEAM.</span>
+          <span>OFFICIAL STATISTICS DATABASE</span>
+        </div>
       </div>
-    </main>
-  );
-}
-
-function StatCard({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div style={statCardStyle}>
-      <div style={statLabelStyle}>{label}</div>
-      <div style={statValueStyle}>{value}</div>
     </div>
   );
 }
-
-function EmptyState({ text }: { text: string }) {
-  return <div style={emptyStyle}>{text}</div>;
-}
-
-const pageStyle = {
-  minHeight: "100vh",
-  background: "#08090b",
-  color: "#f2f3f5",
-  padding: "32px clamp(16px, 5vw, 64px) 80px",
-};
-
-const linkStyle = { color: "#fff" };
-const backStyle = {
-  display: "inline-block",
-  color: "#aeb4bd",
-  textDecoration: "none",
-  fontSize: 11,
-  letterSpacing: 1.5,
-  fontWeight: 800,
-  marginBottom: 34,
-};
-const eyebrow = {
-  color: "#858c97",
-  fontSize: 10,
-  fontWeight: 800,
-  letterSpacing: 2,
-};
-const heroStyle = {
-  display: "flex",
-  alignItems: "center",
-  flexWrap: "wrap" as const,
-  gap: 22,
-  padding: "34px 0",
-  borderBottom: "1px solid #292d34",
-};
-const emblemStyle = {
-  width: 82,
-  height: 82,
-  display: "grid",
-  placeItems: "center",
-  background: "#171a1f",
-  border: "1px solid #444b55",
-  fontSize: 27,
-  fontWeight: 900,
-  letterSpacing: -2,
-};
-const titleStyle = {
-  fontSize: "clamp(30px, 6vw, 58px)",
-  lineHeight: 1,
-  letterSpacing: -2,
-  fontWeight: 900,
-  margin: "10px 0",
-};
-const mutedStyle = { color: "#9298a2", fontSize: 13, margin: 0 };
-const statusStyle = {
-  marginLeft: "auto",
-  border: "1px solid #3b414a",
-  padding: "9px 12px",
-  color: "#c2c7ce",
-  fontSize: 10,
-  letterSpacing: 1.5,
-  fontWeight: 800,
-};
-const navStyle = {
-  display: "flex",
-  flexWrap: "wrap" as const,
-  gap: 24,
-  padding: "19px 0",
-  borderBottom: "1px solid #292d34",
-};
-const navLinkStyle = {
-  color: "#c4c9d0",
-  textDecoration: "none",
-  fontSize: 12,
-  fontWeight: 700,
-};
-const sectionStyle = { paddingTop: 48, scrollMarginTop: 24 };
-const sectionLabel = {
-  color: "#858c97",
-  fontSize: 10,
-  letterSpacing: 2,
-  fontWeight: 800,
-  marginBottom: 10,
-};
-const headingStyle = {
-  fontSize: "clamp(25px, 4vw, 36px)",
-  fontWeight: 900,
-  letterSpacing: -1,
-  margin: "0 0 24px",
-};
-const statsGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-  gap: 10,
-};
-const statCardStyle = {
-  background: "#111317",
-  border: "1px solid #292d34",
-  padding: "20px 17px",
-  minHeight: 92,
-};
-const statLabelStyle = {
-  color: "#858c97",
-  fontSize: 9,
-  letterSpacing: 1.3,
-  fontWeight: 800,
-};
-const statValueStyle = {
-  fontSize: 29,
-  fontWeight: 900,
-  marginTop: 9,
-  letterSpacing: -1,
-};
-const footnoteStyle = {
-  color: "#777f89",
-  fontSize: 11,
-  lineHeight: 1.7,
-  marginTop: 15,
-};
-const matchStyle = {
-  background: "#111317",
-  border: "1px solid #292d34",
-  padding: "18px",
-};
-const matchTopStyle = {
-  display: "flex",
-  justifyContent: "space-between",
-  flexWrap: "wrap" as const,
-  gap: 10,
-  marginBottom: 17,
-};
-const dateStyle = { color: "#858c97", fontSize: 11 };
-const matchMainStyle = {
-  display: "flex",
-  alignItems: "center",
-  flexWrap: "wrap" as const,
-  gap: 14,
-};
-const opponentStyle = { fontSize: 17, fontWeight: 900 };
-const mutedSmallStyle = { color: "#858c97", fontSize: 11, marginTop: 5 };
-const scoreStyle = {
-  fontSize: 25,
-  fontWeight: 900,
-  letterSpacing: -1,
-  marginRight: 4,
-};
-const mapListStyle = {
-  borderTop: "1px solid #292d34",
-  marginTop: 17,
-  paddingTop: 10,
-};
-const mapRowStyle = {
-  display: "flex",
-  justifyContent: "space-between",
-  flexWrap: "wrap" as const,
-  gap: 10,
-  padding: "7px 0",
-  color: "#9298a2",
-  fontSize: 12,
-};
-const technicalNoteStyle = {
-  color: "#aeb4bd",
-  fontSize: 11,
-  background: "#171a1f",
-  padding: 12,
-  marginTop: 12,
-  lineHeight: 1.6,
-};
-const noteStyle = {
-  color: "#858c97",
-  fontSize: 11,
-  lineHeight: 1.6,
-  margin: "9px 0 0",
-};
-const matchFooterStyle = {
-  borderTop: "1px solid #292d34",
-  marginTop: 14,
-  paddingTop: 11,
-  color: "#858c97",
-  fontSize: 10,
-};
-const rosterGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-  gap: 9,
-};
-const playerStyle = {
-  display: "flex",
-  alignItems: "center",
-  gap: 13,
-  padding: 16,
-  background: "#111317",
-  border: "1px solid #292d34",
-  color: "#f2f3f5",
-  textDecoration: "none",
-};
-const playerNumberStyle = {
-  color: "#858c97",
-  fontSize: 11,
-  fontWeight: 800,
-};
-const subheadingStyle = {
-  fontSize: 13,
-  color: "#aeb4bd",
-  margin: "28px 0 13px",
-};
-const tournamentStyle = {
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  gap: 12,
-  padding: 18,
-  background: "#111317",
-  border: "1px solid #292d34",
-};
-const emptyStyle = {
-  padding: 24,
-  background: "#111317",
-  border: "1px solid #292d34",
-  color: "#858c97",
-  fontSize: 13,
-};
-const footerStyle = {
-  borderTop: "1px solid #292d34",
-  marginTop: 55,
-  paddingTop: 22,
-  color: "#858c97",
-  fontSize: 10,
-  letterSpacing: 1.5,
-};
