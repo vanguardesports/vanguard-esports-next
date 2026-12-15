@@ -1,12 +1,11 @@
 
 /* =====================================================
    VANGUARD ESPORTS — CENTRAL STATISTICS DATABASE
-   VERSION 2.0
+   VERSION 3.0
    Official matches only
 ===================================================== */
 
 export type TeamName = "Main" | "Academy" | "Junior" | "United";
-
 export type MatchResult = "win" | "loss";
 
 export type PlayerMapStats = {
@@ -45,6 +44,33 @@ export type Match = {
   notes?: string[];
 };
 
+export type TeamMapAnalytics = {
+  name: string;
+  played: number;
+  wins: number;
+  losses: number;
+  winRate: number;
+  roundsFor: number;
+  roundsAgainst: number;
+};
+
+export type TeamTournamentAnalytics = {
+  name: string;
+  matches: number;
+  wins: number;
+  losses: number;
+  winRate: number;
+};
+
+export type TeamFormEntry = {
+  matchId: string;
+  opponent: string;
+  tournament: string;
+  date: string;
+  result: MatchResult;
+  score: string;
+};
+
 /* =====================================================
    TEAMS
 ===================================================== */
@@ -61,11 +87,6 @@ export const teams: TeamName[] = [
 ===================================================== */
 
 export const matches: Match[] = [
-
-  // ===================================================
-  // ACADEMY — NLK LEAGUE
-  // ===================================================
-
   {
     id: "academy-nlk-fgs-r16",
     team: "Academy",
@@ -98,10 +119,6 @@ export const matches: Match[] = [
     ],
   },
 
-  // ===================================================
-  // ACADEMY — NLK LEAGUE
-  // ===================================================
-
   {
     id: "academy-nlk-veil-qf",
     team: "Academy",
@@ -127,10 +144,6 @@ export const matches: Match[] = [
       },
     ],
   },
-
-  // ===================================================
-  // ACADEMY — EGX LEAGUE
-  // ===================================================
 
   {
     id: "academy-egx-nex-qf",
@@ -222,10 +235,6 @@ export const matches: Match[] = [
     ],
   },
 
-  // ===================================================
-  // UNITED — NLK LEAGUE
-  // ===================================================
-
   {
     id: "united-nlk-veil-r16",
     team: "United",
@@ -251,10 +260,6 @@ export const matches: Match[] = [
       },
     ],
   },
-
-  // ===================================================
-  // UNITED — EGX LEAGUE
-  // ===================================================
 
   {
     id: "united-egx-onyx-qf",
@@ -314,10 +319,6 @@ export const matches: Match[] = [
     ],
   },
 
-  // ===================================================
-  // MAIN — HEAVEN CUP ASCENSION
-  // ===================================================
-
   {
     id: "main-heaven-muncia-r1",
     team: "Main",
@@ -340,16 +341,12 @@ export const matches: Match[] = [
 ];
 
 /* =====================================================
-   DATABASE HELPERS
+   BASIC DATABASE HELPERS
 ===================================================== */
-
-// Матчи конкретной команды.
 
 export function getMatchesByTeam(team: TeamName): Match[] {
   return matches.filter((match) => match.team === team);
 }
-
-// Все матчи, в которых у игрока есть записанные показатели.
 
 export function getMatchesByPlayer(nickname: string): Match[] {
   const normalized = nickname.toLowerCase();
@@ -363,15 +360,7 @@ export function getMatchesByPlayer(nickname: string): Match[] {
   );
 }
 
-// Индивидуальная статистика игрока по сыгранным картам.
-
-export function getPlayerMapStats(
-  nickname: string
-): {
-  match: Match;
-  map: MapResult;
-  stats: PlayerMapStats;
-}[] {
+export function getPlayerMapStats(nickname: string) {
   const normalized = nickname.toLowerCase();
 
   return matches.flatMap((match) =>
@@ -390,8 +379,6 @@ export function getPlayerMapStats(
   );
 }
 
-// Сводка команды.
-
 export function getTeamSummary(team: TeamName) {
   const teamMatches = getMatchesByTeam(team);
 
@@ -403,18 +390,16 @@ export function getTeamSummary(team: TeamName) {
     (match) => match.result === "loss"
   ).length;
 
+  const total = wins + losses;
+
   return {
-    matches: teamMatches.length,
+    matches: total,
     wins,
     losses,
     winRate:
-      teamMatches.length > 0
-        ? Math.round((wins / teamMatches.length) * 100)
-        : 0,
+      total > 0 ? Math.round((wins / total) * 100) : 0,
   };
 }
-
-// Только реально сыгранные карты.
 
 export function getPlayedMaps(match: Match): MapResult[] {
   return match.maps.filter(
@@ -422,26 +407,194 @@ export function getPlayedMaps(match: Match): MapResult[] {
   );
 }
 
-// Список турниров.
-
 export function getAllTournaments(): string[] {
-  return [
-    ...new Set(matches.map((match) => match.tournament)),
-  ];
+  return [...new Set(matches.map((match) => match.tournament))];
 }
 
-// Все матчи конкретного турнира.
-
-export function getMatchesByTournament(
-  tournament: string
-): Match[] {
+export function getMatchesByTournament(tournament: string): Match[] {
   return matches.filter(
     (match) => match.tournament === tournament
   );
 }
 
-// Поиск матча по ID.
-
 export function getMatchById(id: string): Match | undefined {
   return matches.find((match) => match.id === id);
+}
+
+/* =====================================================
+   TEAM MAP ANALYTICS
+===================================================== */
+
+export function getTeamMapAnalytics(
+  team: TeamName
+): TeamMapAnalytics[] {
+  const mapStats: Record<
+    string,
+    {
+      played: number;
+      wins: number;
+      losses: number;
+      roundsFor: number;
+      roundsAgainst: number;
+    }
+  > = {};
+
+  getMatchesByTeam(team).forEach((match) => {
+    getPlayedMaps(match).forEach((map) => {
+      if (!map.score) return;
+
+      const [teamScore, opponentScore] = map.score
+        .split(":")
+        .map(Number);
+
+      if (
+        !Number.isFinite(teamScore) ||
+        !Number.isFinite(opponentScore)
+      ) {
+        return;
+      }
+
+      if (!mapStats[map.name]) {
+        mapStats[map.name] = {
+          played: 0,
+          wins: 0,
+          losses: 0,
+          roundsFor: 0,
+          roundsAgainst: 0,
+        };
+      }
+
+      const stats = mapStats[map.name];
+
+      stats.played += 1;
+      stats.roundsFor += teamScore;
+      stats.roundsAgainst += opponentScore;
+
+      if (teamScore > opponentScore) {
+        stats.wins += 1;
+      } else if (teamScore < opponentScore) {
+        stats.losses += 1;
+      }
+    });
+  });
+
+  return Object.entries(mapStats)
+    .map(([name, stats]) => ({
+      name,
+      ...stats,
+      winRate:
+        stats.played > 0
+          ? Math.round((stats.wins / stats.played) * 100)
+          : 0,
+    }))
+    .sort((a, b) => b.played - a.played);
+}
+
+/* =====================================================
+   TEAM FORM
+===================================================== */
+
+export function getTeamForm(
+  team: TeamName,
+  limit = 5
+): TeamFormEntry[] {
+  return getMatchesByTeam(team)
+    .filter((match) => match.date !== null)
+    .sort((a, b) =>
+      (b.date ?? "").localeCompare(a.date ?? "")
+    )
+    .slice(0, limit)
+    .map((match) => ({
+      matchId: match.id,
+      opponent: match.opponent,
+      tournament: match.tournament,
+      date: match.date as string,
+      result: match.result,
+      score: match.score,
+    }));
+}
+
+/* =====================================================
+   TEAM TOURNAMENT ANALYTICS
+===================================================== */
+
+export function getTeamTournamentAnalytics(
+  team: TeamName
+): TeamTournamentAnalytics[] {
+  const teamMatches = getMatchesByTeam(team);
+
+  const tournamentNames = [
+    ...new Set(teamMatches.map((match) => match.tournament)),
+  ];
+
+  return tournamentNames.map((name) => {
+    const tournamentMatches = teamMatches.filter(
+      (match) => match.tournament === name
+    );
+
+    const wins = tournamentMatches.filter(
+      (match) => match.result === "win"
+    ).length;
+
+    const losses = tournamentMatches.filter(
+      (match) => match.result === "loss"
+    ).length;
+
+    const total = wins + losses;
+
+    return {
+      name,
+      matches: total,
+      wins,
+      losses,
+      winRate:
+        total > 0 ? Math.round((wins / total) * 100) : 0,
+    };
+  });
+}
+
+/* =====================================================
+   COMPLETE TEAM ANALYTICS
+===================================================== */
+
+export function getTeamAnalytics(team: TeamName) {
+  const summary = getTeamSummary(team);
+  const mapStats = getTeamMapAnalytics(team);
+  const form = getTeamForm(team);
+  const tournaments = getTeamTournamentAnalytics(team);
+
+  const totalRoundsFor = mapStats.reduce(
+    (total, map) => total + map.roundsFor,
+    0
+  );
+
+  const totalRoundsAgainst = mapStats.reduce(
+    (total, map) => total + map.roundsAgainst,
+    0
+  );
+
+  return {
+    summary,
+    mapStats,
+    form,
+    tournaments,
+
+    totalRoundsFor,
+    totalRoundsAgainst,
+
+    playedMaps: mapStats.reduce(
+      (total, map) => total + map.played,
+      0
+    ),
+
+    mapWins: mapStats.reduce(
+      (total, map) => total + map.wins,
+      0
+    ),
+
+    mapLosses: mapStats.reduce(
+      (total, map) => total + map.losses,
+      0
+    ),
+  };
 }
