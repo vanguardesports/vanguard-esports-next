@@ -1,7 +1,11 @@
+
 "use client";
 
 import Link from "next/link";
 import { useState } from "react";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const assetPath = (path: string) => `${basePath}${path}`;
 
 const sections = [
   {
@@ -42,7 +46,7 @@ export default function Header() {
           aria-label="Vanguard Esports — главная"
           onClick={() => setOpen(false)}
         >
-          <img src="/vt.png" alt="Vanguard VT" />
+          <img src={assetPath("/vt.png")} alt="Vanguard VT" />
         </Link>
 
         <div className="v-header-caption">
