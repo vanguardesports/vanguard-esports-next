@@ -1,7 +1,7 @@
 
 /* =====================================================
    VANGUARD ESPORTS — CENTRAL STATISTICS DATABASE
-   VERSION 3.0
+   VERSION 4.0
    Official matches only
 ===================================================== */
 
@@ -16,6 +16,7 @@ export type PlayerMapStats = {
   rating?: number;
   adr?: number;
   kast?: number;
+  swing?: number;
   headshotPercentage?: number;
   impact?: number;
 };
@@ -336,6 +337,299 @@ export const matches: Match[] = [
         played: true,
         playerStats: [],
       },
+    ],
+  },
+
+  /* =====================================================
+     MAIN — HEAVEN CUP: ASCENSION
+     ROUND 2 — UPPER BRACKET
+  ===================================================== */
+
+  {
+    id: "main-heaven-triada-r2",
+    team: "Main",
+    tournament: "Heaven Cup Ascension",
+    stage: "Round 2 — Upper Bracket",
+    opponent: "TRIADA Esports",
+    date: null,
+    format: null,
+    result: "loss",
+    score: "0:2",
+    maps: [
+      {
+        name: "Nuke",
+        score: "1:13",
+        played: true,
+        playerStats: [
+          {
+            nickname: "defo012",
+            kills: 13,
+            deaths: 13,
+            assists: 0,
+            adr: 101,
+            swing: 6.19,
+            headshotPercentage: 69.2,
+            rating: 1.32,
+          },
+          {
+            nickname: "marszak",
+            kills: 6,
+            deaths: 12,
+            assists: 6,
+            adr: 62,
+            swing: -4.24,
+            headshotPercentage: 0,
+            rating: 0.63,
+          },
+          {
+            nickname: "Bonus_0",
+            kills: 4,
+            deaths: 13,
+            assists: 0,
+            adr: 51,
+            swing: -7.76,
+            headshotPercentage: 0,
+            rating: 0.39,
+          },
+          {
+            nickname: "Whyallmute",
+            kills: 3,
+            deaths: 13,
+            assists: 2,
+            adr: 33,
+            swing: -5.71,
+            headshotPercentage: 66.7,
+            rating: 0.37,
+          },
+          {
+            nickname: "OLOVEIS",
+            kills: 4,
+            deaths: 14,
+            assists: 0,
+            adr: 41,
+            swing: -7.22,
+            headshotPercentage: 50,
+            rating: 0.36,
+          },
+        ],
+      },
+      {
+        name: "Ancient",
+        score: "3:13",
+        played: true,
+        playerStats: [
+          {
+            nickname: "OLOVEIS",
+            kills: 10,
+            deaths: 14,
+            assists: 2,
+            adr: 66,
+            swing: 13.63,
+            headshotPercentage: 30,
+            rating: 1.50,
+          },
+          {
+            nickname: "Bonus_0",
+            kills: 6,
+            deaths: 15,
+            assists: 2,
+            adr: 52,
+            swing: 4.09,
+            headshotPercentage: 16.7,
+            rating: 1.13,
+          },
+          {
+            nickname: "marszak",
+            kills: 7,
+            deaths: 16,
+            assists: 5,
+            adr: 59,
+            swing: -4.25,
+            headshotPercentage: 57.1,
+            rating: 0.62,
+          },
+          {
+            nickname: "Whyallmute",
+            kills: 6,
+            deaths: 13,
+            assists: 1,
+            adr: 55,
+            swing: 3.25,
+            headshotPercentage: 50,
+            rating: 0.54,
+          },
+          {
+            nickname: "defo012",
+            kills: 5,
+            deaths: 16,
+            assists: 2,
+            adr: 34,
+            swing: -11.16,
+            headshotPercentage: 60,
+            rating: 0.23,
+          },
+        ],
+      },
+      {
+        name: "Anubis",
+        score: null,
+        played: false,
+        playerStats: [],
+        note: "Десайдер. Карта не проводилась.",
+      },
+    ],
+    notes: [
+      "Поражение Vanguard Esports со счётом 0:2.",
+      "Nuke — пик TRIADA Esports.",
+      "Ancient — пик Vanguard Esports.",
+      "Anubis — несыгранный десайдер.",
+    ],
+  },
+
+  /* =====================================================
+     MAIN — HEAVEN CUP: ASCENSION
+     ROUND 2 — LOWER BRACKET
+  ===================================================== */
+
+  {
+    id: "main-heaven-mgl-lb-r2",
+    team: "Main",
+    tournament: "Heaven Cup Ascension",
+    stage: "Round 2 — Lower Bracket",
+    opponent: "MGL Esports",
+    date: null,
+    format: null,
+    result: "loss",
+    score: "0:2",
+    maps: [
+      {
+        name: "Mirage",
+        score: "11:13",
+        played: true,
+        playerStats: [
+          {
+            nickname: "Bonus_0",
+            kills: 21,
+            deaths: 16,
+            assists: 4,
+            adr: 87,
+            swing: 4.64,
+            headshotPercentage: 42.9,
+            rating: 1.30,
+          },
+          {
+            nickname: "OLOVEIS",
+            kills: 21,
+            deaths: 13,
+            assists: 4,
+            adr: 80,
+            swing: 2.62,
+            headshotPercentage: 52.4,
+            rating: 1.27,
+          },
+          {
+            nickname: "Whyallmute",
+            kills: 16,
+            deaths: 16,
+            assists: 10,
+            adr: 85,
+            swing: -0.46,
+            headshotPercentage: 43.8,
+            rating: 1.00,
+          },
+          {
+            nickname: "marszak",
+            kills: 14,
+            deaths: 17,
+            assists: 3,
+            adr: 61,
+            swing: -0.12,
+            headshotPercentage: 42.9,
+            rating: 0.85,
+          },
+          {
+            nickname: "defo012",
+            kills: 13,
+            deaths: 17,
+            assists: 8,
+            adr: 67,
+            swing: -3.49,
+            headshotPercentage: 38.5,
+            rating: 0.82,
+          },
+        ],
+      },
+      {
+        name: "Anubis",
+        score: "3:13",
+        played: true,
+        playerStats: [
+          {
+            nickname: "Bonus_0",
+            kills: 12,
+            deaths: 14,
+            assists: 2,
+            adr: 82,
+            swing: 0.20,
+            headshotPercentage: 41.7,
+            rating: 1.08,
+          },
+          {
+            nickname: "OLOVEIS",
+            kills: 10,
+            deaths: 15,
+            assists: 4,
+            adr: 94,
+            swing: -1.23,
+            headshotPercentage: 70,
+            rating: 0.86,
+          },
+          {
+            nickname: "Whyallmute",
+            kills: 10,
+            deaths: 16,
+            assists: 2,
+            adr: 72,
+            swing: 0.34,
+            headshotPercentage: 60,
+            rating: 0.76,
+          },
+          {
+            nickname: "marszak",
+            kills: 8,
+            deaths: 12,
+            assists: 0,
+            adr: 40,
+            swing: -2.13,
+            headshotPercentage: 12.5,
+            rating: 0.67,
+          },
+          {
+            nickname: "defo012",
+            kills: 3,
+            deaths: 16,
+            assists: 5,
+            adr: 50,
+            swing: -10.28,
+            headshotPercentage: 100,
+            rating: 0.30,
+          },
+        ],
+      },
+      {
+        name: "Dust2",
+        score: null,
+        played: false,
+        playerStats: [],
+        note: "Десайдер. Карта не проводилась.",
+      },
+    ],
+    notes: [
+      "Поражение Vanguard Esports со счётом 0:2.",
+      "Mirage — пик MGL Esports.",
+      "Anubis — пик Vanguard Esports.",
+      "Dust2 — несыгранный десайдер.",
+      "Последний матч Vanguard Esports на Heaven Cup: ASCENSION.",
     ],
   },
 ];
