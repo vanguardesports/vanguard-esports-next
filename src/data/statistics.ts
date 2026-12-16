@@ -1,7 +1,7 @@
 
 /* =====================================================
    VANGUARD ESPORTS — CENTRAL STATISTICS DATABASE
-   VERSION 4.0
+   VERSION 5.0
    Official matches only
 ===================================================== */
 
@@ -88,6 +88,10 @@ export const teams: TeamName[] = [
 ===================================================== */
 
 export const matches: Match[] = [
+  /* =====================================================
+     ACADEMY — NLK LEAGUE
+  ===================================================== */
+
   {
     id: "academy-nlk-fgs-r16",
     team: "Academy",
@@ -131,20 +135,14 @@ export const matches: Match[] = [
     result: "loss",
     score: "0:2",
     maps: [
-      {
-        name: "Nuke",
-        score: "5:13",
-        played: true,
-        playerStats: [],
-      },
-      {
-        name: "Anubis",
-        score: "8:13",
-        played: true,
-        playerStats: [],
-      },
+      { name: "Nuke", score: "5:13", played: true, playerStats: [] },
+      { name: "Anubis", score: "8:13", played: true, playerStats: [] },
     ],
   },
+
+  /* =====================================================
+     ACADEMY — EGX LEAGUE
+  ===================================================== */
 
   {
     id: "academy-egx-nex-qf",
@@ -157,10 +155,7 @@ export const matches: Match[] = [
     result: "win",
     score: "2:0",
     maps: [],
-    notes: [
-      "Technical victory.",
-      "Карты не проводились.",
-    ],
+    notes: ["Technical victory.", "Карты не проводились."],
   },
 
   {
@@ -174,10 +169,7 @@ export const matches: Match[] = [
     result: "win",
     score: "2:0",
     maps: [],
-    notes: [
-      "Technical victory.",
-      "Карты не проводились.",
-    ],
+    notes: ["Technical victory.", "Карты не проводились."],
   },
 
   {
@@ -236,6 +228,10 @@ export const matches: Match[] = [
     ],
   },
 
+  /* =====================================================
+     UNITED — NLK LEAGUE
+  ===================================================== */
+
   {
     id: "united-nlk-veil-r16",
     team: "United",
@@ -247,20 +243,14 @@ export const matches: Match[] = [
     result: "loss",
     score: "0:2",
     maps: [
-      {
-        name: "Cache",
-        score: "7:13",
-        played: true,
-        playerStats: [],
-      },
-      {
-        name: "Anubis",
-        score: "4:13",
-        played: true,
-        playerStats: [],
-      },
+      { name: "Cache", score: "7:13", played: true, playerStats: [] },
+      { name: "Anubis", score: "4:13", played: true, playerStats: [] },
     ],
   },
+
+  /* =====================================================
+     UNITED — EGX LEAGUE
+  ===================================================== */
 
   {
     id: "united-egx-onyx-qf",
@@ -273,24 +263,9 @@ export const matches: Match[] = [
     result: "win",
     score: "2:1",
     maps: [
-      {
-        name: "Cache",
-        score: "13:8",
-        played: true,
-        playerStats: [],
-      },
-      {
-        name: "Nuke",
-        score: "8:13",
-        played: true,
-        playerStats: [],
-      },
-      {
-        name: "Mirage",
-        score: "13:5",
-        played: true,
-        playerStats: [],
-      },
+      { name: "Cache", score: "13:8", played: true, playerStats: [] },
+      { name: "Nuke", score: "8:13", played: true, playerStats: [] },
+      { name: "Mirage", score: "13:5", played: true, playerStats: [] },
     ],
   },
 
@@ -305,20 +280,14 @@ export const matches: Match[] = [
     result: "loss",
     score: "0:2",
     maps: [
-      {
-        name: "Ancient",
-        score: "3:13",
-        played: true,
-        playerStats: [],
-      },
-      {
-        name: "Nuke",
-        score: "10:13",
-        played: true,
-        playerStats: [],
-      },
+      { name: "Ancient", score: "3:13", played: true, playerStats: [] },
+      { name: "Nuke", score: "10:13", played: true, playerStats: [] },
     ],
   },
+
+  /* =====================================================
+     MAIN — HEAVEN CUP: ASCENSION
+  ===================================================== */
 
   {
     id: "main-heaven-muncia-r1",
@@ -331,19 +300,9 @@ export const matches: Match[] = [
     result: "win",
     score: "1:0",
     maps: [
-      {
-        name: "Mirage",
-        score: "13:4",
-        played: true,
-        playerStats: [],
-      },
+      { name: "Mirage", score: "13:4", played: true, playerStats: [] },
     ],
   },
-
-  /* =====================================================
-     MAIN — HEAVEN CUP: ASCENSION
-     ROUND 2 — UPPER BRACKET
-  ===================================================== */
 
   {
     id: "main-heaven-triada-r2",
@@ -361,56 +320,11 @@ export const matches: Match[] = [
         score: "1:13",
         played: true,
         playerStats: [
-          {
-            nickname: "defo012",
-            kills: 13,
-            deaths: 13,
-            assists: 0,
-            adr: 101,
-            swing: 6.19,
-            headshotPercentage: 69.2,
-            rating: 1.32,
-          },
-          {
-            nickname: "marszak",
-            kills: 6,
-            deaths: 12,
-            assists: 6,
-            adr: 62,
-            swing: -4.24,
-            headshotPercentage: 0,
-            rating: 0.63,
-          },
-          {
-            nickname: "Bonus_0",
-            kills: 4,
-            deaths: 13,
-            assists: 0,
-            adr: 51,
-            swing: -7.76,
-            headshotPercentage: 0,
-            rating: 0.39,
-          },
-          {
-            nickname: "Whyallmute",
-            kills: 3,
-            deaths: 13,
-            assists: 2,
-            adr: 33,
-            swing: -5.71,
-            headshotPercentage: 66.7,
-            rating: 0.37,
-          },
-          {
-            nickname: "OLOVEIS",
-            kills: 4,
-            deaths: 14,
-            assists: 0,
-            adr: 41,
-            swing: -7.22,
-            headshotPercentage: 50,
-            rating: 0.36,
-          },
+          { nickname: "defo012", kills: 13, deaths: 13, assists: 0, adr: 101, swing: 6.19, headshotPercentage: 69.2, rating: 1.32 },
+          { nickname: "marszak", kills: 6, deaths: 12, assists: 6, adr: 62, swing: -4.24, headshotPercentage: 0, rating: 0.63 },
+          { nickname: "Bonus_0", kills: 4, deaths: 13, assists: 0, adr: 51, swing: -7.76, headshotPercentage: 0, rating: 0.39 },
+          { nickname: "Whyallmute", kills: 3, deaths: 13, assists: 2, adr: 33, swing: -5.71, headshotPercentage: 66.7, rating: 0.37 },
+          { nickname: "OLOVEIS", kills: 4, deaths: 14, assists: 0, adr: 41, swing: -7.22, headshotPercentage: 50, rating: 0.36 },
         ],
       },
       {
@@ -418,56 +332,11 @@ export const matches: Match[] = [
         score: "3:13",
         played: true,
         playerStats: [
-          {
-            nickname: "OLOVEIS",
-            kills: 10,
-            deaths: 14,
-            assists: 2,
-            adr: 66,
-            swing: 13.63,
-            headshotPercentage: 30,
-            rating: 1.50,
-          },
-          {
-            nickname: "Bonus_0",
-            kills: 6,
-            deaths: 15,
-            assists: 2,
-            adr: 52,
-            swing: 4.09,
-            headshotPercentage: 16.7,
-            rating: 1.13,
-          },
-          {
-            nickname: "marszak",
-            kills: 7,
-            deaths: 16,
-            assists: 5,
-            adr: 59,
-            swing: -4.25,
-            headshotPercentage: 57.1,
-            rating: 0.62,
-          },
-          {
-            nickname: "Whyallmute",
-            kills: 6,
-            deaths: 13,
-            assists: 1,
-            adr: 55,
-            swing: 3.25,
-            headshotPercentage: 50,
-            rating: 0.54,
-          },
-          {
-            nickname: "defo012",
-            kills: 5,
-            deaths: 16,
-            assists: 2,
-            adr: 34,
-            swing: -11.16,
-            headshotPercentage: 60,
-            rating: 0.23,
-          },
+          { nickname: "OLOVEIS", kills: 10, deaths: 14, assists: 2, adr: 66, swing: 13.63, headshotPercentage: 30, rating: 1.50 },
+          { nickname: "Bonus_0", kills: 6, deaths: 15, assists: 2, adr: 52, swing: 4.09, headshotPercentage: 16.7, rating: 1.13 },
+          { nickname: "marszak", kills: 7, deaths: 16, assists: 5, adr: 59, swing: -4.25, headshotPercentage: 57.1, rating: 0.62 },
+          { nickname: "Whyallmute", kills: 6, deaths: 13, assists: 1, adr: 55, swing: 3.25, headshotPercentage: 50, rating: 0.54 },
+          { nickname: "defo012", kills: 5, deaths: 16, assists: 2, adr: 34, swing: -11.16, headshotPercentage: 60, rating: 0.23 },
         ],
       },
       {
@@ -486,11 +355,6 @@ export const matches: Match[] = [
     ],
   },
 
-  /* =====================================================
-     MAIN — HEAVEN CUP: ASCENSION
-     ROUND 2 — LOWER BRACKET
-  ===================================================== */
-
   {
     id: "main-heaven-mgl-lb-r2",
     team: "Main",
@@ -507,56 +371,11 @@ export const matches: Match[] = [
         score: "11:13",
         played: true,
         playerStats: [
-          {
-            nickname: "Bonus_0",
-            kills: 21,
-            deaths: 16,
-            assists: 4,
-            adr: 87,
-            swing: 4.64,
-            headshotPercentage: 42.9,
-            rating: 1.30,
-          },
-          {
-            nickname: "OLOVEIS",
-            kills: 21,
-            deaths: 13,
-            assists: 4,
-            adr: 80,
-            swing: 2.62,
-            headshotPercentage: 52.4,
-            rating: 1.27,
-          },
-          {
-            nickname: "Whyallmute",
-            kills: 16,
-            deaths: 16,
-            assists: 10,
-            adr: 85,
-            swing: -0.46,
-            headshotPercentage: 43.8,
-            rating: 1.00,
-          },
-          {
-            nickname: "marszak",
-            kills: 14,
-            deaths: 17,
-            assists: 3,
-            adr: 61,
-            swing: -0.12,
-            headshotPercentage: 42.9,
-            rating: 0.85,
-          },
-          {
-            nickname: "defo012",
-            kills: 13,
-            deaths: 17,
-            assists: 8,
-            adr: 67,
-            swing: -3.49,
-            headshotPercentage: 38.5,
-            rating: 0.82,
-          },
+          { nickname: "Bonus_0", kills: 21, deaths: 16, assists: 4, adr: 87, swing: 4.64, headshotPercentage: 42.9, rating: 1.30 },
+          { nickname: "OLOVEIS", kills: 21, deaths: 13, assists: 4, adr: 80, swing: 2.62, headshotPercentage: 52.4, rating: 1.27 },
+          { nickname: "Whyallmute", kills: 16, deaths: 16, assists: 10, adr: 85, swing: -0.46, headshotPercentage: 43.8, rating: 1.00 },
+          { nickname: "marszak", kills: 14, deaths: 17, assists: 3, adr: 61, swing: -0.12, headshotPercentage: 42.9, rating: 0.85 },
+          { nickname: "defo012", kills: 13, deaths: 17, assists: 8, adr: 67, swing: -3.49, headshotPercentage: 38.5, rating: 0.82 },
         ],
       },
       {
@@ -564,56 +383,11 @@ export const matches: Match[] = [
         score: "3:13",
         played: true,
         playerStats: [
-          {
-            nickname: "Bonus_0",
-            kills: 12,
-            deaths: 14,
-            assists: 2,
-            adr: 82,
-            swing: 0.20,
-            headshotPercentage: 41.7,
-            rating: 1.08,
-          },
-          {
-            nickname: "OLOVEIS",
-            kills: 10,
-            deaths: 15,
-            assists: 4,
-            adr: 94,
-            swing: -1.23,
-            headshotPercentage: 70,
-            rating: 0.86,
-          },
-          {
-            nickname: "Whyallmute",
-            kills: 10,
-            deaths: 16,
-            assists: 2,
-            adr: 72,
-            swing: 0.34,
-            headshotPercentage: 60,
-            rating: 0.76,
-          },
-          {
-            nickname: "marszak",
-            kills: 8,
-            deaths: 12,
-            assists: 0,
-            adr: 40,
-            swing: -2.13,
-            headshotPercentage: 12.5,
-            rating: 0.67,
-          },
-          {
-            nickname: "defo012",
-            kills: 3,
-            deaths: 16,
-            assists: 5,
-            adr: 50,
-            swing: -10.28,
-            headshotPercentage: 100,
-            rating: 0.30,
-          },
+          { nickname: "Bonus_0", kills: 12, deaths: 14, assists: 2, adr: 82, swing: 0.20, headshotPercentage: 41.7, rating: 1.08 },
+          { nickname: "OLOVEIS", kills: 10, deaths: 15, assists: 4, adr: 94, swing: -1.23, headshotPercentage: 70, rating: 0.86 },
+          { nickname: "Whyallmute", kills: 10, deaths: 16, assists: 2, adr: 72, swing: 0.34, headshotPercentage: 60, rating: 0.76 },
+          { nickname: "marszak", kills: 8, deaths: 12, assists: 0, adr: 40, swing: -2.13, headshotPercentage: 12.5, rating: 0.67 },
+          { nickname: "defo012", kills: 3, deaths: 16, assists: 5, adr: 50, swing: -10.28, headshotPercentage: 100, rating: 0.30 },
         ],
       },
       {
@@ -630,6 +404,221 @@ export const matches: Match[] = [
       "Anubis — пик Vanguard Esports.",
       "Dust2 — несыгранный десайдер.",
       "Последний матч Vanguard Esports на Heaven Cup: ASCENSION.",
+    ],
+  },
+
+  /* =====================================================
+     MAIN — INSTINCT - CLASH 2026
+     GROUP STAGE / GROUP B / U1-4
+  ===================================================== */
+
+  {
+    id: "main-instinct-xcyber-u1-4",
+    team: "Main",
+    tournament: "INSTINCT - CLASH 2026",
+    stage: "Group Stage / Group B / U1-4",
+    opponent: "X-Cyber Esports",
+    date: "2026-12-09",
+    format: "BO1",
+    result: "loss",
+    score: "0:1",
+    maps: [
+      {
+        name: "Mirage",
+        score: "6:13",
+        played: true,
+        playerStats: [
+          { nickname: "marszak", kills: 17, deaths: 15, assists: 3, adr: 89, swing: 7.25, headshotPercentage: 47.1, rating: 1.32 },
+          { nickname: "OLOVEIS", kills: 11, deaths: 15, assists: 4, adr: 79, swing: -1.01, headshotPercentage: 27.3, rating: 0.88 },
+          { nickname: "Whyallmute", kills: 11, deaths: 15, assists: 1, adr: 58, swing: -6.72, headshotPercentage: 36.4, rating: 0.71 },
+          { nickname: "l1nex", kills: 8, deaths: 16, assists: 3, adr: 51, swing: -7.09, headshotPercentage: 25, rating: 0.56 },
+          { nickname: "Bonus_0", kills: 6, deaths: 17, assists: 6, adr: 63, swing: -5.25, headshotPercentage: 33.3, rating: 0.52 },
+        ],
+        note: "l1nex выступал в качестве замены.",
+      },
+    ],
+    notes: [
+      "Vanguard Esports проиграла X-Cyber Esports со счётом 0:1.",
+      "Матч BO1.",
+      "l1nex выступал в качестве замены.",
+    ],
+  },
+
+  /* =====================================================
+     MAIN — INSTINCT - CLASH 2026
+     GROUP STAGE / GROUP B / L1-2
+  ===================================================== */
+
+  {
+    id: "main-instinct-axis-l1-2",
+    team: "Main",
+    tournament: "INSTINCT - CLASH 2026",
+    stage: "Group Stage / Group B / L1-2",
+    opponent: "AXIS",
+    date: "2026-12-10",
+    format: "BO3",
+    result: "win",
+    score: "2:0",
+    maps: [
+      {
+        name: "Anubis",
+        score: "13:2",
+        played: true,
+        playerStats: [
+          { nickname: "marszak", kills: 16, deaths: 8, assists: 4, adr: 101, headshotPercentage: 50, rating: 1.76 },
+          { nickname: "OLOVEIS", kills: 15, deaths: 8, assists: 6, adr: 111, headshotPercentage: 46.7, rating: 1.72 },
+          { nickname: "defo012", kills: 14, deaths: 8, assists: 3, adr: 98, headshotPercentage: 42.9, rating: 1.54 },
+          { nickname: "dansik1", kills: 11, deaths: 9, assists: 3, adr: 82, headshotPercentage: 63.6, rating: 1.20 },
+          { nickname: "l1nex", kills: 10, deaths: 9, assists: 3, adr: 62, headshotPercentage: 50, rating: 0.97 },
+        ],
+        note: "Swing не указан в исходной статистике.",
+      },
+      {
+        name: "Mirage",
+        score: null,
+        played: false,
+        technical: true,
+        playerStats: [],
+        note: "Техническое поражение AXIS. Карта засчитана в пользу Vanguard.",
+      },
+      {
+        name: "Ancient",
+        score: null,
+        played: false,
+        playerStats: [],
+        note: "Десайдер. Карта не проводилась.",
+      },
+    ],
+    notes: [
+      "Победа Vanguard Esports со счётом 2:0.",
+      "Anubis — пик AXIS.",
+      "Mirage — пик VAN; техническое поражение AXIS.",
+      "Ancient — несыгранный десайдер.",
+      "dansik1 и l1nex выступали в качестве замен.",
+      "Swing по Anubis не указан.",
+    ],
+  },
+
+  /* =====================================================
+     MAIN — INSTINCT - CLASH 2026
+     GROUP STAGE / GROUP B / L2-2
+  ===================================================== */
+
+  {
+    id: "main-instinct-vixen-l2-2",
+    team: "Main",
+    tournament: "INSTINCT - CLASH 2026",
+    stage: "Group Stage / Group B / L2-2",
+    opponent: "VIXEN",
+    date: "2026-12-11",
+    format: "BO3",
+    result: "win",
+    score: "2:0",
+    maps: [
+      {
+        name: "Mirage",
+        score: "13:8",
+        played: true,
+        playerStats: [
+          { nickname: "defo012", kills: 23, deaths: 14, assists: 7, adr: 126, swing: 6.46, headshotPercentage: 60.9, rating: 1.71 },
+          { nickname: "OLOVEIS", kills: 16, deaths: 9, assists: 8, adr: 78, swing: 5.23, headshotPercentage: 50, rating: 1.43 },
+          { nickname: "Whyallmute", kills: 16, deaths: 11, assists: 5, adr: 73, swing: 0.58, headshotPercentage: 50, rating: 1.11 },
+          { nickname: "marszak", kills: 16, deaths: 13, assists: 4, adr: 67, swing: 1.26, headshotPercentage: 25, rating: 1.10 },
+          { nickname: "Bonus_0", kills: 14, deaths: 15, assists: 8, adr: 77, swing: -4.92, headshotPercentage: 57.1, rating: 0.80 },
+        ],
+        note: "Пик VAN.",
+      },
+      {
+        name: "Ancient",
+        score: "13:8",
+        played: true,
+        playerStats: [
+          { nickname: "OLOVEIS", kills: 24, deaths: 9, assists: 6, adr: 118, swing: 6.43, headshotPercentage: 41.7, rating: 1.94 },
+          { nickname: "Whyallmute", kills: 22, deaths: 12, assists: 7, adr: 104, swing: 6.94, headshotPercentage: 59.1, rating: 1.65 },
+          { nickname: "Bonus_0", kills: 19, deaths: 14, assists: 7, adr: 92, swing: 4.16, headshotPercentage: 47.4, rating: 1.33 },
+          { nickname: "marszak", kills: 13, deaths: 13, assists: 4, adr: 85, swing: 0.93, headshotPercentage: 69.2, rating: 0.97 },
+          { nickname: "defo012", kills: 8, deaths: 16, assists: 5, adr: 46, swing: -7.54, headshotPercentage: 25, rating: 0.55 },
+        ],
+        note: "Пик SQUAD.",
+      },
+    ],
+    notes: [
+      "Победа Vanguard Esports со счётом 2:0.",
+      "Mirage — пик VAN.",
+      "Ancient — пик SQUAD.",
+    ],
+  },
+
+  /* =====================================================
+     MAIN — INSTINCT - CLASH 2026
+     GROUP STAGE / GROUP B / L3-1
+  ===================================================== */
+
+  {
+    id: "main-instinct-nevermore-l3-1",
+    team: "Main",
+    tournament: "INSTINCT - CLASH 2026",
+    stage: "Group Stage / Group B / L3-1",
+    opponent: "Nevermore team",
+    date: "2026-12-13",
+    format: "BO3",
+    result: "win",
+    score: "2:0",
+    maps: [
+      {
+        name: "Mirage",
+        score: "13:6",
+        played: true,
+        playerStats: [
+          { nickname: "OLOVEIS", kills: 21, deaths: 10, assists: 4, adr: 122, swing: 8.55, headshotPercentage: 61.9, rating: 1.80 },
+          { nickname: "Bonus_0", kills: 19, deaths: 12, assists: 6, adr: 110, swing: 6.28, headshotPercentage: 57.9, rating: 1.69 },
+          { nickname: "marszak", kills: 14, deaths: 13, assists: 5, adr: 82, swing: 3.24, headshotPercentage: 42.9, rating: 1.07 },
+          { nickname: "Whyallmute", kills: 13, deaths: 12, assists: 4, adr: 77, swing: -3.22, headshotPercentage: 61.5, rating: 0.91 },
+          { nickname: "dansik1", kills: 8, deaths: 11, assists: 3, adr: 40, swing: 0.48, headshotPercentage: 0, rating: 0.83 },
+        ],
+        note: "В исходных данных счёт указан со стороны Nevermore: 6:13. В базе приведён к стороне Vanguard: 13:6. Пик VAN.",
+      },
+      {
+        name: "Anubis",
+        score: "13:9",
+        played: true,
+        playerStats: [
+          { nickname: "marszak", kills: 25, deaths: 16, assists: 10, adr: 119, swing: 6.72, headshotPercentage: 56, rating: 1.66 },
+          { nickname: "Bonus_0", kills: 24, deaths: 16, assists: 3, adr: 103, swing: 1.80, headshotPercentage: 33.3, rating: 1.50 },
+          { nickname: "OLOVEIS", kills: 22, deaths: 13, assists: 4, adr: 93, swing: -1.19, headshotPercentage: 40.9, rating: 1.44 },
+          { nickname: "Whyallmute", kills: 13, deaths: 13, assists: 8, adr: 71, swing: 0.85, headshotPercentage: 46.2, rating: 0.95 },
+          { nickname: "dansik1", kills: 10, deaths: 15, assists: 6, adr: 55, swing: -3.48, headshotPercentage: 40, rating: 0.72 },
+        ],
+        note: "В исходных данных счёт указан со стороны Nevermore: 9:13. В базе приведён к стороне Vanguard: 13:9. Пик NEVERMORE.",
+      },
+    ],
+    notes: [
+      "Победа Vanguard Esports со счётом 2:0.",
+      "Mirage — пик VAN.",
+      "Anubis — пик NEVERMORE.",
+    ],
+  },
+
+  /* =====================================================
+     MAIN — INSTINCT - CLASH 2026
+     PLAYOFFS / QUARTER-FINAL
+  ===================================================== */
+
+  {
+    id: "main-instinct-aether-playoffs-qf",
+    team: "Main",
+    tournament: "INSTINCT - CLASH 2026",
+    stage: "Playoffs / Quarter-final",
+    opponent: "AETHER",
+    date: null,
+    format: null,
+    result: "win",
+    score: "2:0",
+    maps: [],
+    notes: [
+      "Technical victory. AETHER received a technical defeat.",
+      "Карты не проводились.",
+      "Индивидуальная статистика отсутствует.",
     ],
   },
 ];
@@ -661,8 +650,7 @@ export function getPlayerMapStats(nickname: string) {
     match.maps.flatMap((map) =>
       map.playerStats
         .filter(
-          (stats) =>
-            stats.nickname.toLowerCase() === normalized
+          (stats) => stats.nickname.toLowerCase() === normalized
         )
         .map((stats) => ({
           match,
@@ -690,8 +678,7 @@ export function getTeamSummary(team: TeamName) {
     matches: total,
     wins,
     losses,
-    winRate:
-      total > 0 ? Math.round((wins / total) * 100) : 0,
+    winRate: total > 0 ? Math.round((wins / total) * 100) : 0,
   };
 }
 
@@ -872,20 +859,16 @@ export function getTeamAnalytics(team: TeamName) {
     mapStats,
     form,
     tournaments,
-
     totalRoundsFor,
     totalRoundsAgainst,
-
     playedMaps: mapStats.reduce(
       (total, map) => total + map.played,
       0
     ),
-
     mapWins: mapStats.reduce(
       (total, map) => total + map.wins,
       0
     ),
-
     mapLosses: mapStats.reduce(
       (total, map) => total + map.losses,
       0
