@@ -7,19 +7,18 @@ import {
 } from "@/data/statistics";
 
 const players = [
-  { nick: "l1nex", team: "Academy", role: "Captain" },
+  { nick: "l1nex", team: "Academy", role: "Player · Main Substitute" },
   { nick: "rodyaipoteka", team: "Academy", role: "Player" },
   { nick: "QweeZ", team: "Academy", role: "Player" },
   { nick: "LunariX", team: "Academy", role: "Player" },
   { nick: "ShArikS", team: "Academy", role: "Player" },
 
-  { nick: "eerrrr", team: "Main", role: "Player" },
   { nick: "marszak", team: "Main", role: "Player" },
+  { nick: "Whyallmute", team: "Main", role: "Player" },
+  { nick: "OLOVEIS", team: "Main", role: "Player" },
+  { nick: "defo012", team: "Main", role: "Player" },
   { nick: "Bonus_0", team: "Main", role: "Player" },
-  { nick: "Katanafire", team: "Main", role: "Captain" },
-  { nick: "dansik1", team: "Main", role: "Player" },
-  { nick: "Whyallmute", team: "Main", role: "Substitute" },
-  { nick: "R3vennnnn44", team: "Main", role: "Substitute" },
+  { nick: "dansik1", team: "Main", role: "Substitute" },
 
   { nick: "Sirovim", team: "Junior", role: "Player" },
   { nick: "Hhaakyyyuuu", team: "Junior", role: "Player" },
