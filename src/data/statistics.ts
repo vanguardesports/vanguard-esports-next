@@ -1,7 +1,7 @@
 
 /* =====================================================
    VANGUARD ESPORTS — CENTRAL STATISTICS DATABASE
-   VERSION 5.0
+   VERSION 6.0
    Official matches only
 ===================================================== */
 
@@ -601,16 +601,16 @@ export const matches: Match[] = [
 
   /* =====================================================
      MAIN — INSTINCT - CLASH 2026
-     PLAYOFFS / QUARTER-FINAL
+     PLAYOFFS / GROUP A / U1-4
   ===================================================== */
 
   {
-    id: "main-instinct-aether-playoffs-qf",
+    id: "main-instinct-aether-playoffs-u1-4",
     team: "Main",
     tournament: "INSTINCT - CLASH 2026",
-    stage: "Playoffs / Quarter-final",
+    stage: "Playoffs / Group A / U1-4",
     opponent: "AETHER",
-    date: null,
+    date: "2026-12-15",
     format: null,
     result: "win",
     score: "2:0",
@@ -619,6 +619,155 @@ export const matches: Match[] = [
       "Technical victory. AETHER received a technical defeat.",
       "Карты не проводились.",
       "Индивидуальная статистика отсутствует.",
+    ],
+  },
+
+  /* =====================================================
+     MAIN — INSTINCT - CLASH 2026
+     PLAYOFFS / GROUP A / U2-2
+  ===================================================== */
+
+  {
+    id: "main-instinct-xcyber-playoffs-u2-2",
+    team: "Main",
+    tournament: "INSTINCT - CLASH 2026",
+    stage: "Playoffs / Group A / U2-2",
+    opponent: "X-Cyber Esports",
+    date: "2026-12-16",
+    format: "BO3",
+    result: "win",
+    score: "2:0",
+    maps: [
+      {
+        name: "Nuke",
+        score: "13:11",
+        played: true,
+        playerStats: [
+          {
+            nickname: "marszak",
+            kills: 27,
+            deaths: 18,
+            assists: 1,
+            adr: 103,
+            swing: 6.72,
+            headshotPercentage: 37,
+            rating: 1.60,
+          },
+          {
+            nickname: "OLOVEIS",
+            kills: 19,
+            deaths: 14,
+            assists: 6,
+            adr: 95,
+            swing: 5.99,
+            headshotPercentage: 47.4,
+            rating: 1.39,
+          },
+          {
+            nickname: "Bonus_0",
+            kills: 14,
+            deaths: 18,
+            assists: 7,
+            adr: 71,
+            swing: -2.73,
+            headshotPercentage: 50,
+            rating: 0.79,
+          },
+          {
+            nickname: "defo012",
+            kills: 12,
+            deaths: 16,
+            assists: 2,
+            adr: 41,
+            swing: -1.33,
+            headshotPercentage: 58.3,
+            rating: 0.75,
+          },
+          {
+            nickname: "Whyallmute",
+            kills: 11,
+            deaths: 19,
+            assists: 8,
+            adr: 70,
+            swing: -1.34,
+            headshotPercentage: 63.6,
+            rating: 0.74,
+          },
+        ],
+        note: "Пик X-Cyber Esports. Счёт приведён к стороне Vanguard.",
+      },
+      {
+        name: "Ancient",
+        score: "13:7",
+        played: true,
+        playerStats: [
+          {
+            nickname: "marszak",
+            kills: 24,
+            deaths: 11,
+            assists: 5,
+            adr: 104,
+            swing: 13.71,
+            headshotPercentage: 41.7,
+            rating: 1.96,
+          },
+          {
+            nickname: "OLOVEIS",
+            kills: 17,
+            deaths: 15,
+            assists: 7,
+            adr: 99,
+            swing: 10.53,
+            headshotPercentage: 41.2,
+            rating: 1.44,
+          },
+          {
+            nickname: "Whyallmute",
+            kills: 15,
+            deaths: 15,
+            assists: 6,
+            adr: 85,
+            swing: -0.19,
+            headshotPercentage: 60,
+            rating: 1.00,
+          },
+          {
+            nickname: "defo012",
+            kills: 15,
+            deaths: 15,
+            assists: 2,
+            adr: 64,
+            swing: -1.84,
+            headshotPercentage: 73.3,
+            rating: 0.94,
+          },
+          {
+            nickname: "Bonus_0",
+            kills: 8,
+            deaths: 16,
+            assists: 6,
+            adr: 68,
+            swing: -1.94,
+            headshotPercentage: 62.5,
+            rating: 0.69,
+          },
+        ],
+        note: "Пик Vanguard Esports.",
+      },
+      {
+        name: "Mirage",
+        score: null,
+        played: false,
+        playerStats: [],
+        note: "Десайдер. Карта не проводилась.",
+      },
+    ],
+    notes: [
+      "Победа Vanguard Esports со счётом 2:0.",
+      "Nuke — пик X-Cyber Esports.",
+      "Ancient — пик Vanguard Esports.",
+      "Mirage — несыгранный десайдер.",
+      "Match MVP — marszak: Rating 1.76, 51/29 K/D, ADR 103.1.",
     ],
   },
 ];
